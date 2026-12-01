@@ -89,7 +89,7 @@
     .benefit-icon { width: 36px; height: 36px; flex: 0 0 36px; display: grid; place-items: center; margin: 0 auto; color: var(--orange); background: var(--orange-soft); border-radius: 10px; }
     .benefit-icon svg { width: 18px; height: 18px; }
     .benefit strong { display: block; margin-bottom: 2px; font-size: 12px; }
-    .benefit span { display: block; color: var(--muted); font-size: 10px; line-height: 1.4; }
+    .benefit > div > span { display: block; color: var(--muted); font-size: 10px; line-height: 1.4; }
 
     .catalog-section { padding: 72px 0 80px; }
     .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 28px; }
@@ -226,12 +226,13 @@
     .owner-notice { display: flex; align-items: start; gap: 10px; margin-bottom: 20px; padding: 13px 15px; color: #765139; background: var(--orange-soft); border: 1px solid #f0d6c4; border-radius: 14px; font-size: 11px; }
     .owner-notice svg { flex: 0 0 auto; margin-top: 1px; width: 17px; height: 17px; }
     .owner-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
-    .owner-stat { display: flex; align-items: center; gap: 12px; padding: 17px; background: white; border: 1px solid var(--line); border-radius: 17px; }
-    .owner-stat-icon { width: 36px; height: 36px; display: grid; place-items: center; color: var(--green); background: var(--green-soft); border-radius: 11px; }
+    .owner-stat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 17px; text-align: center; background: white; border: 1px solid var(--line); border-radius: 17px; }
+    .owner-stat-icon { width: 36px; height: 36px; display: grid; place-items: center; margin: 0 auto; color: var(--green); background: var(--green-soft); border-radius: 11px; }
     .owner-stat:nth-child(2) .owner-stat-icon { color: #a17a25; background: #faf2dc; }
     .owner-stat:nth-child(3) .owner-stat-icon { color: var(--orange); background: var(--orange-soft); }
     .owner-stat strong { display: block; font-size: 23px; line-height: 1; }
-    .owner-stat span { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; }
+    .owner-stat > div > span { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; }
+    .benefit .benefit-icon, .owner-stat .owner-stat-icon { display: grid; place-items: center; margin: 0 auto; }
     .owner-contacts { margin-bottom: 22px; padding: 20px; background: white; border: 1px solid var(--line); border-radius: 18px; }
     .owner-section-title { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 14px; }
     .owner-section-title h3 { margin: 0; font-size: 17px; }
@@ -341,7 +342,7 @@
       .owner-heading h2 { font-size: 28px; }
       .owner-stats { gap: 8px; }
       .owner-stat { padding: 12px 9px; gap: 7px; }
-      .owner-stat-icon { display: none; }
+      .owner-stat-icon { width: 30px; height: 30px; flex-basis: 30px; }
       .owner-stat strong { font-size: 21px; }
       .owner-stat span { font-size: 9px; }
       .owner-contact-grid { grid-template-columns: 1fr; }
