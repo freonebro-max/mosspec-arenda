@@ -1,2 +1,1048 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><title>МосСпецАренда</title></head><body></body></html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f3ee">
+  <meta name="description" content="Аренда спецтехники с предварительным расчётом стоимости и заявкой в Telegram.">
+  <title>Аренда спецтехники</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ee672b'/%3E%3Cpath d='M15 40h34v8H15zm5-17h12v17H20zm15-9h6v26h-6zm4 7h12v6H39z' fill='white'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --orange: #e96328;
+      --orange-dark: #c94e18;
+      --orange-soft: #fff0e7;
+      --ink: #19211c;
+      --muted: #69736c;
+      --line: #dfe3dc;
+      --paper: #ffffff;
+      --background: #f3f3ee;
+      --dark: #172119;
+      --green: #18845b;
+      --green-soft: #e8f5ee;
+      --telegram: #1689ae;
+      --shadow: 0 18px 45px rgba(25, 33, 28, .07);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body { margin: 0; color: var(--ink); background: var(--background); font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    body.dialog-open, body.order-mode { overflow-x: hidden; }
+    body.dialog-open { overflow: hidden; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    [hidden] { display: none !important; }
+    .container { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+    .icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+    .skip-link { position: fixed; left: 16px; top: -80px; z-index: 100; padding: 12px 18px; color: white; background: var(--orange); border-radius: 10px; }
+    .skip-link:focus { top: 16px; }
+    :focus-visible { outline: 3px solid rgba(233, 99, 40, .3); outline-offset: 3px; }
+    .button { min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 20px; border: 1px solid transparent; border-radius: 13px; font-weight: 750; transition: transform .2s, background .2s, border-color .2s; }
+    .button:hover { transform: translateY(-1px); }
+    .button-primary { color: white; background: var(--orange); box-shadow: 0 8px 20px rgba(233, 99, 40, .18); }
+    .button-primary:hover { background: var(--orange-dark); }
+    .button-secondary { color: var(--ink); background: white; border-color: var(--line); }
+    .button-secondary:hover { border-color: #b9c2ba; }
+    .button:disabled { cursor: not-allowed; transform: none; color: #939b95; background: #edf0eb; border-color: #edf0eb; box-shadow: none; }
+
+    .site-header { position: sticky; top: 0; z-index: 30; background: rgba(243, 243, 238, .94); border-bottom: 1px solid rgba(215, 220, 213, .8); backdrop-filter: blur(16px); }
+    .header-inner { min-height: 78px; display: flex; align-items: center; gap: 22px; }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; margin-right: auto; }
+    .brand-mark { width: 44px; height: 44px; flex: 0 0 44px; display: grid; place-items: center; overflow: hidden; color: white; background: var(--dark); border-radius: 13px; font-size: 12px; font-weight: 850; }
+    .brand-mark img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-copy { display: grid; line-height: 1.2; }
+    .brand-name { font-size: 16px; font-weight: 850; letter-spacing: -.025em; white-space: nowrap; }
+    .brand-subtitle { margin-top: 4px; color: var(--muted); font-size: 10px; white-space: nowrap; }
+    .header-context { display: flex; align-items: center; gap: 18px; color: #4d5951; font-size: 12px; white-space: nowrap; }
+    .header-context span { display: inline-flex; align-items: center; gap: 6px; }
+    .header-context svg { width: 16px; height: 16px; }
+    .work-dot { width: 7px; height: 7px; background: #22a568; border-radius: 50%; box-shadow: 0 0 0 4px rgba(34, 165, 104, .1); }
+    .header-actions { display: flex; align-items: center; gap: 9px; }
+    .header-telegram { margin-right: 5px; color: var(--telegram); font-size: 12px; font-weight: 750; white-space: nowrap; }
+    .header-actions .button { min-height: 43px; padding-inline: 15px; font-size: 12px; }
+
+    .hero { padding: 26px 0 0; }
+    .hero-card { position: relative; min-height: 530px; overflow: hidden; color: white; background: var(--dark); border-radius: 28px; box-shadow: 0 22px 55px rgba(20, 29, 23, .14); }
+    .hero-photo { position: absolute; top: 0; bottom: 0; left: 34%; width: 66%; height: 100%; object-fit: cover; object-position: center; }
+    .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15, 24, 18, .98) 0%, rgba(15, 24, 18, .92) 34%, rgba(15, 24, 18, .55) 61%, rgba(15, 24, 18, .14) 100%); }
+    .hero-content { position: relative; z-index: 1; max-width: 650px; padding: 62px 54px 52px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; color: #b9c5bc; font-size: 11px; font-weight: 750; }
+    .eyebrow svg { width: 16px; height: 16px; color: #ff8a52; }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    h1 { max-width: 610px; margin-bottom: 21px; font-size: clamp(42px, 5vw, 62px); line-height: 1.03; letter-spacing: -.052em; font-weight: 830; }
+    h1 span { display: block; color: #ff8041; }
+    .hero-lead { max-width: 490px; margin-bottom: 28px; color: #c0c9c2; font-size: 16px; line-height: 1.65; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-actions .button-secondary { color: white; background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.24); }
+    .hero-actions .button-secondary:hover { background: rgba(255,255,255,.1); }
+    .hero-facts { display: flex; flex-wrap: wrap; gap: 34px; margin-top: 44px; }
+    .hero-fact { display: grid; gap: 2px; }
+    .hero-fact strong { font-size: 20px; letter-spacing: -.03em; }
+    .hero-fact span { color: #aebbb0; font-size: 11px; }
+    .hero-availability { position: absolute; right: 20px; bottom: 20px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; color: #27332b; background: rgba(255,255,255,.92); border: 1px solid rgba(255,255,255,.65); border-radius: 11px; box-shadow: 0 8px 22px rgba(0,0,0,.12); backdrop-filter: blur(10px); font-size: 12px; font-weight: 750; }
+    .availability-dot { width: 7px; height: 7px; background: #22a568; border-radius: 50%; }
+    .benefits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 18px; overflow: hidden; background: white; border: 1px solid #e2e5df; border-radius: 20px; }
+    .benefit { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 19px 20px; }
+    .benefit + .benefit { border-left: 1px solid #e7eae4; }
+    .benefit-icon { width: 36px; height: 36px; flex: 0 0 36px; display: grid; place-items: center; color: var(--orange); background: var(--orange-soft); border-radius: 10px; }
+    .benefit-icon svg { width: 18px; height: 18px; }
+    .benefit strong { display: block; margin-bottom: 2px; font-size: 12px; }
+    .benefit span { display: block; color: var(--muted); font-size: 10px; line-height: 1.4; }
+
+    .catalog-section { padding: 72px 0 80px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 28px; }
+    .section-kicker { margin-bottom: 10px; color: var(--orange-dark); font-size: 11px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+    h2 { margin-bottom: 0; font-size: clamp(30px, 4vw, 40px); line-height: 1.12; letter-spacing: -.04em; }
+    .section-description { max-width: 390px; margin-bottom: 2px; color: var(--muted); font-size: 13px; }
+    .machine-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 17px; }
+    .machine-card { overflow: hidden; background: white; border: 1px solid #dfe4dc; border-radius: 20px; transition: transform .2s, box-shadow .2s, border-color .2s; }
+    .machine-card:hover { transform: translateY(-3px); border-color: #c2cbc2; box-shadow: var(--shadow); }
+    .machine-card.selected { border-color: var(--orange); box-shadow: 0 0 0 2px rgba(233,99,40,.1); }
+    .machine-card.busy:hover { transform: none; box-shadow: none; }
+    .machine-photo-wrap { height: 190px; overflow: hidden; background: #e5e9e3; }
+    .machine-photo { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+    .machine-card:not(.busy):hover .machine-photo { transform: scale(1.025); }
+    .machine-card.busy .machine-photo { filter: saturate(.55); opacity: .82; }
+    .machine-content { padding: 17px; }
+    .machine-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .machine-name { margin: 0; font-size: 16px; line-height: 1.25; letter-spacing: -.025em; }
+    .status { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; font-size: 9px; font-weight: 750; }
+    .status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; }
+    .status.free { color: var(--green); }
+    .status.free::before { background: #22a568; }
+    .status.busy { color: #828a84; }
+    .status.busy::before { background: #a0a8a2; }
+    .machine-purpose { min-height: 60px; margin-bottom: 15px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .machine-rate { margin-bottom: 3px; font-size: 17px; font-weight: 850; letter-spacing: -.025em; }
+    .machine-rate small, .machine-min { color: var(--muted); font-size: 10px; font-weight: 500; letter-spacing: 0; }
+    .machine-min { min-height: 30px; margin-bottom: 13px; line-height: 1.4; }
+    .machine-select { width: 100%; min-height: 42px; padding-inline: 12px; border-radius: 11px; font-size: 12px; box-shadow: none; }
+    .machine-card.selected .machine-select { color: white; background: var(--dark); }
+
+    .process { padding: 0 0 70px; }
+    .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .process-item { padding: 22px; background: rgba(255,255,255,.55); border: 1px solid #e0e4dd; border-radius: 18px; }
+    .process-number { display: block; margin-bottom: 10px; color: var(--orange); font-size: 11px; font-weight: 850; }
+    .process-item h3 { margin-bottom: 6px; font-size: 16px; }
+    .process-item p { margin: 0; color: var(--muted); font-size: 12px; }
+    .site-footer { padding: 27px 0; background: white; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; align-items: center; gap: 22px; }
+    .footer-copy { color: var(--muted); font-size: 12px; }
+    .footer-contacts { display: flex; align-items: center; gap: 18px; margin-left: auto; font-size: 12px; font-weight: 750; }
+    .footer-telegram { color: var(--telegram); }
+    .owner-link { padding: 7px 0; color: var(--muted); background: none; border: 0; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+
+    .order-mode #site-shell { display: none; }
+    .order-page { min-height: 100vh; padding-bottom: 60px; color: var(--ink); background: var(--background); }
+    .order-nav { display: flex; align-items: center; gap: 15px; padding-top: 20px; }
+    .order-back { min-height: 44px; display: inline-flex; align-items: center; gap: 9px; padding: 0 15px; color: var(--ink); background: white; border: 1px solid var(--line); border-radius: 12px; font-size: 13px; font-weight: 750; }
+    .order-back:hover { color: var(--orange-dark); border-color: var(--orange); }
+    .order-nav-caption { color: var(--muted); font-size: 12px; }
+    .order-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 30px 0 24px; }
+    .order-heading h2 { font-size: clamp(32px, 4vw, 42px); }
+    .order-heading p:last-child { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+    .shift-badge { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; padding: 13px 17px; background: white; border: 1px solid #e0e4dd; border-radius: 15px; box-shadow: var(--shadow); }
+    .shift-badge::before { content: ""; width: 4px; height: 30px; background: var(--orange); border-radius: 4px; }
+    .shift-badge span { color: var(--muted); font-size: 11px; }
+    .shift-badge strong { font-size: 20px; letter-spacing: -.03em; }
+    .order-layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(320px, .8fr); gap: 24px; align-items: start; }
+    .order-form { padding: 25px; background: white; border: 1px solid #e0e4dd; border-radius: 24px; box-shadow: 0 12px 35px rgba(25,33,28,.04); }
+    .field { min-width: 0; }
+    .field + .field, .form-row + .field, .field + .form-row, .form-row + .form-row { margin-top: 18px; }
+    .form-row > .field + .field { margin-top: 0; }
+    .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+    .form-row:first-child { margin-top: 0; }
+    label, .field-label { display: block; margin-bottom: 7px; font-size: 12px; font-weight: 750; }
+    .optional { color: #8b948e; font-weight: 500; }
+    input, select, textarea { width: 100%; min-width: 0; color: var(--ink); background: white; border: 1px solid #d8dfd7; border-radius: 14px; outline: none; transition: border-color .2s, box-shadow .2s; }
+    input, select { height: 51px; padding: 0 14px; }
+    select { cursor: pointer; }
+    textarea { min-height: 102px; padding: 13px 14px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(233,99,40,.1); }
+    input:disabled, select:disabled, textarea:disabled { color: #949c96; background: #f1f3ef; cursor: not-allowed; }
+    input[type="date"], input[type="time"], input[type="number"] { appearance: none; }
+    input[type="date"]::-webkit-calendar-picker-indicator, input[type="time"]::-webkit-calendar-picker-indicator { margin: 0; opacity: .65; }
+    .field-hint { margin: 6px 0 0; color: var(--muted); font-size: 11px; }
+    .upload { position: relative; display: flex; align-items: center; gap: 13px; min-height: 80px; padding: 14px; background: #fafbf8; border: 1px dashed #c7d0c7; border-radius: 16px; cursor: pointer; }
+    .upload:hover { border-color: var(--orange); }
+    .upload input { position: absolute; inset: 0; height: 100%; opacity: 0; cursor: pointer; }
+    .upload-icon { width: 40px; height: 40px; flex: 0 0 40px; display: grid; place-items: center; color: var(--orange); background: var(--orange-soft); border-radius: 12px; }
+    .upload-copy strong { display: block; font-size: 13px; }
+    .upload-copy small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+    .photo-previews { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+    .photo-preview { width: 60px; height: 60px; object-fit: cover; border: 1px solid var(--line); border-radius: 10px; }
+    .clear-photos { align-self: center; padding: 8px; color: var(--orange-dark); background: none; border: 0; font-size: 11px; }
+    .photo-note { margin: 9px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .summary { padding: 25px; color: #f4f7f3; background: linear-gradient(150deg, #1b271e, #121a14); border: 1px solid #26342a; border-radius: 24px; box-shadow: 0 16px 40px rgba(20,29,22,.12); }
+    .summary-sticky { position: sticky; top: 20px; }
+    .summary-kicker { margin-bottom: 7px; color: #a5b2a8; font-size: 10px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+    .summary h3 { margin-bottom: 23px; font-size: 21px; letter-spacing: -.025em; }
+    .summary-lines { display: grid; gap: 13px; padding-bottom: 19px; border-bottom: 1px solid #364239; }
+    .summary-line { display: flex; justify-content: space-between; gap: 13px; color: #aab6ad; font-size: 12px; }
+    .summary-line strong { max-width: 58%; color: #f7f9f6; text-align: right; font-weight: 700; }
+    .price-block { padding: 21px 0 18px; }
+    .price-caption { margin-bottom: 4px; color: #aab6ad; font-size: 11px; }
+    .price-range { color: #ff9560; font-size: clamp(25px, 2.6vw, 33px); line-height: 1.25; font-weight: 850; letter-spacing: -.04em; }
+    .price-explain { margin: 10px 0 0; color: #a3afa6; font-size: 11px; line-height: 1.55; }
+    .submit-button { width: 100%; min-height: 53px; padding-inline: 14px; }
+    .summary-footnote { margin: 11px 3px 0; color: #9eaaa1; text-align: center; font-size: 10px; line-height: 1.5; }
+
+    dialog { color: var(--ink); }
+    dialog::backdrop { background: rgba(17, 24, 19, .62); backdrop-filter: blur(5px); }
+    .request-dialog { width: min(620px, calc(100% - 32px)); max-height: 90vh; padding: 0; overflow: auto; background: white; border: 0; border-radius: 24px; box-shadow: 0 30px 90px rgba(0,0,0,.25); }
+    .request-head { display: flex; align-items: center; gap: 12px; padding: 20px 22px; }
+    .request-logo { width: 40px; height: 40px; display: grid; place-items: center; color: white; background: var(--telegram); border-radius: 50%; }
+    .request-title { min-width: 0; }
+    .request-title h3 { margin: 0 0 2px; font-size: 17px; }
+    .request-title span { color: var(--muted); font-size: 11px; }
+    .dialog-close { width: 38px; height: 38px; display: grid; place-items: center; margin-left: auto; flex: 0 0 38px; color: var(--muted); background: transparent; border: 0; border-radius: 10px; }
+    .dialog-close:hover { color: var(--ink); background: #f0f2ee; }
+    .request-body { padding: 20px 22px; background: #eaf3f5; }
+    .request-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 9px; }
+    .request-tools label { margin: 0; color: #52645b; font-size: 11px; }
+    .request-reset { padding: 4px 0; color: var(--telegram); background: none; border: 0; font-size: 11px; }
+    .request-text { min-height: 275px; padding: 18px; color: #26372e; background: white; border: 0; border-radius: 18px; box-shadow: 0 4px 14px rgba(33,61,65,.05); font-family: inherit; font-size: 13px; line-height: 1.55; resize: vertical; }
+    .request-text:focus { box-shadow: 0 0 0 3px rgba(22,137,174,.13); }
+    .request-meta { margin-top: 8px; color: #71847a; text-align: right; font-size: 10px; }
+    .request-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 18px 22px 10px; }
+    .request-actions .button { padding-inline: 12px; font-size: 12px; }
+    .button-telegram { color: white; background: var(--telegram); }
+    .button-telegram:hover { background: #10718f; }
+    .request-footnote { margin: 0; padding: 0 22px 19px; color: var(--muted); text-align: center; font-size: 10px; }
+
+    .owner-dialog { width: min(1160px, calc(100% - 32px)); max-height: 92vh; padding: 0; background: var(--background); border: 0; border-radius: 24px; box-shadow: 0 30px 100px rgba(0,0,0,.25); }
+    .owner-header { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: rgba(243,243,238,.96); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
+    .owner-brand { display: flex; align-items: center; gap: 11px; margin-right: auto; }
+    .owner-brand-mark { width: 38px; height: 38px; display: grid; place-items: center; color: white; background: var(--dark); border-radius: 11px; }
+    .owner-brand strong { display: block; font-size: 14px; }
+    .owner-brand span { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; }
+    .owner-header .button { min-height: 42px; font-size: 11px; }
+    .owner-body { padding: 24px; }
+    .owner-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
+    .owner-heading h2 { font-size: 32px; }
+    .owner-heading p:last-child { margin: 9px 0 0; color: var(--muted); font-size: 12px; }
+    .owner-notice { display: flex; align-items: start; gap: 10px; margin-bottom: 20px; padding: 13px 15px; color: #765139; background: var(--orange-soft); border: 1px solid #f0d6c4; border-radius: 14px; font-size: 11px; }
+    .owner-notice svg { flex: 0 0 auto; margin-top: 1px; width: 17px; height: 17px; }
+    .owner-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
+    .owner-stat { display: flex; align-items: center; gap: 12px; padding: 17px; background: white; border: 1px solid var(--line); border-radius: 17px; }
+    .owner-stat-icon { width: 36px; height: 36px; display: grid; place-items: center; color: var(--green); background: var(--green-soft); border-radius: 11px; }
+    .owner-stat:nth-child(2) .owner-stat-icon { color: #a17a25; background: #faf2dc; }
+    .owner-stat:nth-child(3) .owner-stat-icon { color: var(--orange); background: var(--orange-soft); }
+    .owner-stat strong { display: block; font-size: 23px; line-height: 1; }
+    .owner-stat span { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; }
+    .owner-contacts { margin-bottom: 22px; padding: 20px; background: white; border: 1px solid var(--line); border-radius: 18px; }
+    .owner-section-title { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 14px; }
+    .owner-section-title h3 { margin: 0; font-size: 17px; }
+    .owner-section-title span { color: var(--muted); font-size: 10px; }
+    .owner-contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .owner-field { min-width: 0; }
+    .owner-field label { color: #59665d; font-size: 11px; }
+    .owner-field input { height: 45px; border-radius: 12px; font-size: 13px; }
+    .owner-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .owner-machine { padding: 18px; background: white; border: 1px solid var(--line); border-radius: 19px; }
+    .owner-machine-head { display: flex; align-items: center; gap: 13px; }
+    .owner-machine-photo { width: 102px; height: 82px; flex: 0 0 102px; object-fit: cover; border-radius: 13px; background: #e6eae4; }
+    .owner-machine-type { display: block; margin-bottom: 4px; color: var(--orange-dark); font-size: 9px; font-weight: 850; letter-spacing: .08em; }
+    .owner-machine h4 { margin: 0 0 5px; font-size: 16px; }
+    .owner-machine-purpose { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.45; }
+    .owner-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-top: 16px; }
+    .owner-status { margin-top: 14px; }
+    .owner-status-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .owner-status-button { min-height: 40px; color: var(--muted); background: #f6f7f4; border: 1px solid #e0e4dd; border-radius: 11px; font-size: 11px; font-weight: 750; }
+    .owner-status-button.active[data-status-value="свободна"] { color: var(--green); background: var(--green-soft); border-color: #b9ddca; }
+    .owner-status-button.active[data-status-value="занята"] { color: #9c571e; background: #fff0e3; border-color: #e9c6a7; }
+    .owner-date { margin-top: 12px; }
+    .owner-actions { position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; gap: 9px; padding: 16px 24px; background: rgba(243,243,238,.97); border-top: 1px solid var(--line); backdrop-filter: blur(12px); }
+    .owner-actions .button { min-height: 44px; font-size: 11px; }
+    .owner-reset { margin-left: auto; color: var(--muted); background: transparent; border-color: transparent; }
+
+    .toast { position: fixed; left: 50%; bottom: 22px; z-index: 100; width: max-content; max-width: calc(100% - 32px); padding: 12px 17px; color: white; background: #202a24; border-radius: 12px; box-shadow: 0 12px 35px rgba(0,0,0,.2); transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; font-size: 12px; text-align: center; }
+    .toast.visible { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 1100px) {
+      .header-context { display: none; }
+      .machine-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .machine-photo-wrap { height: 230px; }
+      .benefits { grid-template-columns: repeat(2, 1fr); }
+      .benefit:nth-child(3) { border-left: 0; border-top: 1px solid #e7eae4; }
+      .benefit:nth-child(4) { border-top: 1px solid #e7eae4; }
+      .order-layout { grid-template-columns: minmax(0, 1.25fr) minmax(290px, .8fr); gap: 18px; }
+    }
+    @media (max-width: 900px) {
+      .header-telegram { display: none; }
+      .hero-content { padding: 50px 38px; }
+      .hero-card { min-height: 510px; }
+      .order-layout { grid-template-columns: 1fr; }
+      .summary-sticky { position: static; }
+      .owner-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .container { width: calc(100% - 28px); }
+      .header-inner { min-height: 68px; gap: 10px; }
+      .brand-mark { width: 40px; height: 40px; flex-basis: 40px; }
+      .brand-name { max-width: 170px; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+      .brand-subtitle { max-width: 165px; overflow: hidden; text-overflow: ellipsis; font-size: 9px; }
+      .header-actions .button { min-height: 40px; padding-inline: 12px; font-size: 11px; }
+      #header-calc { display: none; }
+      .hero { padding-top: 14px; }
+      .hero-card { min-height: 580px; border-radius: 22px; }
+      .hero-photo { left: 0; width: 100%; object-position: 62% center; }
+      .hero-shade { background: linear-gradient(180deg, rgba(15,24,18,.96) 0%, rgba(15,24,18,.84) 48%, rgba(15,24,18,.4) 100%); }
+      .hero-content { padding: 34px 24px; }
+      h1 { font-size: 38px; }
+      .hero-lead { font-size: 14px; }
+      .hero-actions { display: grid; }
+      .hero-actions .button { width: 100%; }
+      .hero-facts { gap: 20px; margin-top: 30px; }
+      .hero-fact strong { font-size: 17px; }
+      .hero-fact span { font-size: 9px; }
+      .hero-availability { right: 14px; bottom: 14px; padding: 8px 10px; font-size: 11px; }
+      .benefits { border-radius: 17px; }
+      .benefit { padding: 14px 12px; gap: 9px; }
+      .benefit-icon { width: 31px; height: 31px; flex-basis: 31px; }
+      .benefit strong { font-size: 10px; }
+      .benefit span { font-size: 9px; }
+      .catalog-section { padding: 52px 0 58px; }
+      .section-heading { display: block; }
+      .section-description { margin-top: 12px; }
+      .machine-grid { grid-template-columns: 1fr; }
+      .machine-photo-wrap { height: 220px; }
+      .machine-purpose { min-height: 0; }
+      .process { padding-bottom: 50px; }
+      .process-grid { grid-template-columns: 1fr; gap: 10px; }
+      .process-item { padding: 17px; }
+      .footer-inner { align-items: flex-start; flex-wrap: wrap; gap: 12px; }
+      .footer-copy { width: 100%; }
+      .footer-contacts { margin-left: 0; flex-wrap: wrap; gap: 12px; }
+      .order-nav { padding-top: 14px; }
+      .order-nav-caption { display: none; }
+      .order-back { width: 100%; justify-content: center; }
+      .order-heading { align-items: flex-start; margin: 24px 0 18px; }
+      .order-heading h2 { font-size: 30px; }
+      .order-heading p:last-child { font-size: 12px; }
+      .shift-badge { padding: 9px 11px; gap: 7px; }
+      .shift-badge::before { height: 25px; }
+      .shift-badge span { display: none; }
+      .shift-badge strong { font-size: 15px; white-space: nowrap; }
+      .order-form, .summary { padding: 18px; border-radius: 20px; }
+      .form-row { grid-template-columns: 1fr; gap: 18px; }
+      input, select { height: 52px; font-size: 16px; }
+      textarea { font-size: 16px; }
+      .request-dialog { width: 100%; max-width: none; max-height: 92vh; margin: auto 0 0; border-radius: 22px 22px 0 0; }
+      .request-actions { grid-template-columns: 1fr; }
+      .request-text { min-height: 260px; font-size: 14px; }
+      .owner-dialog { width: 100%; max-width: none; max-height: 94vh; margin: auto 0 0; border-radius: 22px 22px 0 0; }
+      .owner-header { padding: 14px 16px; }
+      .owner-header .button { padding-inline: 11px; font-size: 0; }
+      .owner-header .button::after { content: "К сайту"; font-size: 11px; }
+      .owner-body { padding: 17px 14px; }
+      .owner-heading h2 { font-size: 28px; }
+      .owner-stats { gap: 8px; }
+      .owner-stat { padding: 12px 9px; gap: 7px; }
+      .owner-stat-icon { display: none; }
+      .owner-stat strong { font-size: 21px; }
+      .owner-stat span { font-size: 9px; }
+      .owner-contact-grid { grid-template-columns: 1fr; }
+      .owner-actions { padding: 12px 14px; }
+      .owner-actions .button { flex: 1 1 100%; }
+      .owner-reset { margin-left: 0; }
+    }
+    @media (max-width: 380px) {
+      .brand-name { max-width: 138px; }
+      .brand-subtitle { max-width: 135px; }
+      .header-actions .button { padding-inline: 10px; }
+      h1 { font-size: 34px; }
+      .benefit { display: block; }
+      .benefit-icon { margin-bottom: 8px; }
+      .owner-fields { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m5-5-5 5 5 5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-7.4 18-4.2-7.1L3 10.4 21 3Zm0 0-11.6 10.9.3 5.1"/></symbol>
+    <symbol id="i-machine" viewBox="0 0 24 24"><path d="M3 16h18v4H3zM6 10h6v6H6zm7-6h3v12h-3zm2 4h5v4h-5"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h4l1.5-2h5L16 7h4v13H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.3 4.3L19 6.8"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.2"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <div id="site-shell">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="На главную">
+          <span class="brand-mark" id="brand-mark"><span id="brand-text">МСА</span></span>
+          <span class="brand-copy"><span class="brand-name" id="brand-name"></span><span class="brand-subtitle">Аренда спецтехники с подачей</span></span>
+        </a>
+        <div class="header-context">
+          <span><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span id="header-city"></span></span>
+          <span><i class="work-dot"></i>Заявки через Telegram</span>
+        </div>
+        <div class="header-actions">
+          <a class="header-telegram" data-telegram href="#" target="_blank" rel="noopener"><span data-telegram-text></span></a>
+          <button class="button button-secondary" id="header-calc" type="button">Рассчитать стоимость</button>
+          <a class="button button-primary" data-telegram href="#" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>Написать в Telegram</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="container">
+          <div class="hero-card">
+            <img class="hero-photo" id="hero-photo" alt="Спецтехника компании" fetchpriority="high">
+            <div class="hero-shade"></div>
+            <div class="hero-content">
+              <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span id="hero-city"></span></p>
+              <h1>Техника на объект.<span>Без лишних звонков.</span></h1>
+              <p class="hero-lead">Выберите машину, укажите адрес и получите предварительный расчёт аренды с доставкой.</p>
+              <div class="hero-actions">
+                <a class="button button-primary" href="#catalog">Подобрать технику<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a class="button button-secondary" data-telegram href="#" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>Написать владельцу</a>
+              </div>
+              <div class="hero-facts">
+                <div class="hero-fact"><strong id="hero-machine-count"></strong><span>единицы техники</span></div>
+                <div class="hero-fact"><strong id="hero-min-shift"></strong><span>минимальная смена</span></div>
+                <div class="hero-fact"><strong id="hero-zone-count"></strong><span>зоны доставки</span></div>
+              </div>
+            </div>
+            <div class="hero-availability"><span class="availability-dot"></span><span id="availability-value"></span></div>
+          </div>
+          <div class="benefits">
+            <div class="benefit"><span class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#i-machine"/></svg></span><div><strong>Техника под задачу</strong><span>Понятное назначение каждой машины</span></div></div>
+            <div class="benefit"><span class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span><div><strong>Фиксированная подача</strong><span>По Москве и Московской области</span></div></div>
+            <div class="benefit"><span class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span><div><strong>Понятные условия</strong><span>Минимальная смена видна сразу</span></div></div>
+            <div class="benefit"><span class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></span><div><strong>Фото объекта</strong><span>Помогает оценить подъезд и работы</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="catalog">
+        <div class="container">
+          <div class="section-heading">
+            <div><p class="section-kicker">Наш парк</p><h2>Выберите технику под задачу</h2></div>
+            <p class="section-description">Фотография, назначение, ставка и доступность. Занятую машину выбрать нельзя.</p>
+          </div>
+          <div class="machine-grid" id="machine-grid"></div>
+        </div>
+      </section>
+
+      <section class="process">
+        <div class="container process-grid">
+          <div class="process-item"><span class="process-number">01</span><h3>Выберите</h3><p>Свободную машину и параметры работы.</p></div>
+          <div class="process-item"><span class="process-number">02</span><h3>Проверьте</h3><p>Диапазон цены и текст будущей заявки.</p></div>
+          <div class="process-item"><span class="process-number">03</span><h3>Отправьте</h3><p>Готовое обращение владельцу в Telegram.</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-copy"><span id="footer-company"></span> · <span id="footer-city"></span></div>
+        <div class="footer-contacts"><a data-phone href="tel:"><span data-phone-text></span></a><a class="footer-telegram" data-telegram href="#" target="_blank" rel="noopener"><span data-telegram-text></span></a></div>
+        <button class="owner-link" id="owner-open" type="button">Для владельца</button>
+      </div>
+    </footer>
+  </div>
+
+  <section class="order-page" id="order-page" hidden>
+    <div class="container order-nav">
+      <button class="order-back" id="order-back" type="button"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Назад к технике</button>
+      <span class="order-nav-caption">Введённые данные сохранятся при возврате</span>
+    </div>
+    <div class="container">
+      <div class="order-heading">
+        <div><p class="section-kicker">Оформление заявки</p><h2>Укажите детали работы</h2><p>Заполните параметры объекта — предварительная сумма пересчитается автоматически.</p></div>
+        <div class="shift-badge"><span>Мин. смена</span><strong id="shift-hours">4 часа</strong></div>
+      </div>
+      <div class="order-layout">
+        <form class="order-form" id="order-form" novalidate>
+          <div class="field">
+            <label for="order-machine">Выбранная техника</label>
+            <select id="order-machine" name="machine" required></select>
+          </div>
+          <div class="field">
+            <label for="address">Адрес объекта</label>
+            <input id="address" name="address" type="text" placeholder="Город, улица, дом или ориентир" autocomplete="street-address" required>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="date">Дата начала работ</label><input id="date" name="date" type="date" required></div>
+            <div class="field"><label for="time">Желаемое время подачи</label><input id="time" name="time" type="time" value="09:00" required></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="hours">Количество часов</label><input id="hours" name="hours" type="number" min="4" step="1" value="4" inputmode="numeric" required><p class="field-hint" id="hours-hint">Не меньше минимальной смены</p></div>
+            <div class="field"><label for="zone-select">Зона доставки</label><select id="zone-select" name="zone" required></select></div>
+          </div>
+          <div class="field">
+            <label for="comment">Комментарий <span class="optional">— необязательно</span></label>
+            <textarea id="comment" name="comment" placeholder="Например: нужно подготовить площадку под фундамент"></textarea>
+          </div>
+          <div class="field">
+            <span class="field-label">Фото объекта и подъезда <span class="optional">— необязательно</span></span>
+            <label class="upload">
+              <input id="photos" type="file" accept="image/*" multiple>
+              <span class="upload-icon"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></span>
+              <span class="upload-copy"><strong>Добавить фотографии</strong><small>Можно выбрать несколько изображений</small></span>
+            </label>
+            <div class="photo-previews" id="photo-previews"></div>
+            <p class="photo-note">Фото останутся на вашем устройстве. После перехода в Telegram прикрепите их в чат ещё раз.</p>
+          </div>
+        </form>
+        <aside class="summary" aria-label="Расчёт стоимости">
+          <div class="summary-sticky">
+            <p class="summary-kicker">Расчёт заказа</p>
+            <h3>Итоговая стоимость</h3>
+            <div class="summary-lines">
+              <div class="summary-line"><span>Техника</span><strong id="summary-machine">Не выбрана</strong></div>
+              <div class="summary-line"><span>Продолжительность</span><strong id="summary-hours">—</strong></div>
+              <div class="summary-line"><span>Стоимость аренды</span><strong id="summary-work">—</strong></div>
+              <div class="summary-line"><span>Доставка</span><strong id="summary-delivery">—</strong></div>
+            </div>
+            <div class="price-block" aria-live="polite">
+              <div class="price-caption">Предварительно</div>
+              <div class="price-range" id="price-range">—</div>
+              <p class="price-explain">Точная цена зависит от подъезда и условий на объекте. Владелец подтвердит её после проверки заявки и фотографий.</p>
+            </div>
+            <button class="button button-primary submit-button" id="submit-button" type="submit" form="order-form"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>Проверить и отправить</button>
+            <p class="summary-footnote">Сначала откроется окно с полным текстом заявки. Его можно будет изменить.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="request-dialog" id="request-dialog" aria-labelledby="request-title">
+    <div class="request-head">
+      <span class="request-logo"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></span>
+      <div class="request-title"><h3 id="request-title">Заявка для Telegram</h3><span data-telegram-text></span></div>
+      <button class="dialog-close" id="request-close" type="button" aria-label="Закрыть окно"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="request-body">
+      <div class="request-tools"><label for="request-text">Проверьте сообщение — его можно изменить</label><button class="request-reset" id="request-reset" type="button">Собрать заново</button></div>
+      <textarea class="request-text" id="request-text" aria-label="Текст заявки в Telegram"></textarea>
+      <div class="request-meta">В Telegram уйдёт именно этот текст ✓✓</div>
+    </div>
+    <div class="request-actions">
+      <button class="button button-secondary" id="copy-request" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Скопировать заявку</button>
+      <button class="button button-telegram" id="send-telegram" type="button"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>Открыть Telegram</button>
+    </div>
+    <p class="request-footnote">После перехода прикрепите фотографии в чат и нажмите «Отправить».</p>
+  </dialog>
+
+  <dialog class="owner-dialog" id="owner-dialog" aria-labelledby="owner-title">
+    <form id="owner-form">
+      <div class="owner-header">
+        <div class="owner-brand"><span class="owner-brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-machine"/></svg></span><div><strong id="owner-company"></strong><span>Панель владельца</span></div></div>
+        <button class="button button-secondary" id="owner-site" type="button"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Открыть клиентскую страницу</button>
+        <button class="dialog-close" id="owner-close" type="button" aria-label="Закрыть панель"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="owner-body">
+        <div class="owner-heading"><div><p class="section-kicker">Управление парком</p><h2 id="owner-title">Рабочий кабинет</h2><p>Обновляйте стоимость, доступность техники и контакты для приёма заявок.</p></div></div>
+        <div class="owner-notice"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><div>«Применить» меняет только эту страницу. Для обновления сайта у всех посетителей скачайте новый <strong>config.js</strong> и замените им файл в репозитории GitHub Pages.</div></div>
+        <div class="owner-stats">
+          <div class="owner-stat"><span class="owner-stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><div><strong id="owner-free-count">0</strong><span>Свободны</span></div></div>
+          <div class="owner-stat"><span class="owner-stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span><div><strong id="owner-busy-count">0</strong><span>Заняты</span></div></div>
+          <div class="owner-stat"><span class="owner-stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-machine"/></svg></span><div><strong id="owner-total-count">0</strong><span>Всего в парке</span></div></div>
+        </div>
+        <section class="owner-contacts">
+          <div class="owner-section-title"><h3>Контакты для заявок</h3></div>
+          <div class="owner-contact-grid">
+            <div class="owner-field"><label for="owner-phone">Телефон</label><input id="owner-phone" type="tel" required></div>
+            <div class="owner-field"><label for="owner-telegram">Telegram без @</label><input id="owner-telegram" type="text" pattern="[A-Za-z0-9_]+" required></div>
+          </div>
+        </section>
+        <div class="owner-section-title"><h3>Настройки техники</h3><span>Цены указаны в рублях</span></div>
+        <div class="owner-grid" id="owner-machines"></div>
+      </div>
+      <div class="owner-actions">
+        <button class="button button-primary" type="submit">Применить изменения</button>
+        <button class="button button-secondary" id="download-config" type="button">Скачать config.js</button>
+        <button class="button owner-reset" id="owner-reset" type="button">Сбросить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <a id="telegram-link" href="#" target="_blank" rel="noopener" hidden></a>
+
+  <script src="config.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const baseConfig = structuredClone(window.SITE_CONFIG);
+      const state = { config: structuredClone(baseConfig), selectedId: null, files: [], photoUrls: [], requestDirty: false, orderFromMain: false, returnScroll: 0 };
+      const $ = (id) => document.getElementById(id);
+      const money = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 });
+      const escapeHtml = (value) => String(value ?? "").replace(/[&<>'"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[char]);
+      const safeMediaUrl = (value) => /^(https:\/\/|http:\/\/|data:image\/)/i.test(String(value || "")) ? String(value) : "";
+      const phoneLink = (value) => `tel:+${String(value || "").replace(/\D/g, "")}`;
+      const telegramLink = (value) => `https://t.me/${encodeURIComponent(String(value || "").replace(/^@/, "").trim())}`;
+      const localDate = (date = new Date()) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+      const formatDate = (value) => {
+        if (!value) return "";
+        const date = new Date(`${value}T00:00:00`);
+        return Number.isNaN(date.getTime()) ? String(value) : new Intl.DateTimeFormat("ru-RU").format(date);
+      };
+      const selectedMachine = () => state.config.machines.find((machine) => machine.id === state.selectedId);
+      const selectedZone = () => state.config.zones.find((zone) => zone.id === $("zone-select").value) || state.config.zones[0];
+      const pluralFree = (count) => {
+        const mod10 = count % 10;
+        const mod100 = count % 100;
+        if (mod10 === 1 && mod100 !== 11) return "свободна";
+        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return "свободны";
+        return "свободно";
+      };
+      const hoursWord = (count) => {
+        const mod10 = count % 10;
+        const mod100 = count % 100;
+        if (mod10 === 1 && mod100 !== 11) return "час";
+        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return "часа";
+        return "часов";
+      };
+      const fallbackImage = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750"><rect width="1200" height="750" fill="#e7ebe5"/><g fill="none" stroke="#e96328" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M290 530h570v90H290zM400 350h190v180H400zM610 160h75v450h-75zM660 250h240v90H660z"/></g><text x="600" y="700" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" fill="#65706b">Фотография техники</text></svg>`);
+      let toastTimer;
+
+      function showToast(message) {
+        clearTimeout(toastTimer);
+        $("toast").textContent = message;
+        $("toast").classList.add("visible");
+        toastTimer = setTimeout(() => $("toast").classList.remove("visible"), 4000);
+      }
+
+      function renderHeader() {
+        const config = state.config;
+        document.title = `${config.companyName} — аренда спецтехники`;
+        $("brand-name").textContent = config.companyName;
+        $("header-city").textContent = config.city;
+        $("hero-city").textContent = `Спецтехника · ${config.city}`;
+        $("footer-company").textContent = config.companyName;
+        $("footer-city").textContent = config.city;
+        $("owner-company").textContent = config.companyName;
+        const logoUrl = safeMediaUrl(config.logoUrl);
+        $("brand-mark").innerHTML = logoUrl
+          ? `<img src="${escapeHtml(logoUrl)}" alt="Логотип ${escapeHtml(config.companyName)}"><span id="brand-text" hidden>${escapeHtml(config.logoText)}</span>`
+          : `<span id="brand-text">${escapeHtml(config.logoText || config.companyName.slice(0, 3))}</span>`;
+        document.querySelectorAll("[data-phone]").forEach((link) => link.href = phoneLink(config.phone));
+        document.querySelectorAll("[data-phone-text]").forEach((node) => node.textContent = config.phone);
+        document.querySelectorAll("[data-telegram]").forEach((link) => link.href = telegramLink(config.telegram));
+        document.querySelectorAll("[data-telegram-text]").forEach((node) => node.textContent = `@${config.telegram.replace(/^@/, "")}`);
+      }
+
+      function renderHero() {
+        const free = state.config.machines.filter((machine) => machine.status === "свободна");
+        const featured = free[0] || state.config.machines[0];
+        const minimum = state.config.machines.length ? Math.min(...state.config.machines.map((machine) => Number(machine.minHours))) : 0;
+        $("availability-value").textContent = `${free.length} ${pluralFree(free.length)}`;
+        $("hero-machine-count").textContent = state.config.machines.length;
+        $("hero-min-shift").textContent = `от ${minimum} ч`;
+        $("hero-zone-count").textContent = state.config.zones.length;
+        if (featured) {
+          $("hero-photo").src = safeMediaUrl(featured.photo) || fallbackImage;
+          $("hero-photo").alt = featured.name;
+        } else $("hero-photo").src = fallbackImage;
+      }
+
+      function renderCatalog() {
+        $("machine-grid").innerHTML = state.config.machines.map((machine) => {
+          const free = machine.status === "свободна";
+          const selected = machine.id === state.selectedId;
+          return `<article class="machine-card ${free ? "" : "busy"} ${selected ? "selected" : ""}">
+            <div class="machine-photo-wrap"><img class="machine-photo" src="${escapeHtml(safeMediaUrl(machine.photo) || fallbackImage)}" alt="${escapeHtml(machine.name)}" loading="lazy"></div>
+            <div class="machine-content">
+              <div class="machine-title-row"><h3 class="machine-name">${escapeHtml(machine.name)}</h3><span class="status ${free ? "free" : "busy"}">${free ? "Свободна" : "Занята"}</span></div>
+              <p class="machine-purpose">${escapeHtml(machine.purpose)}</p>
+              <div class="machine-rate">${money.format(machine.rate)} ₽ <small>/ час</small></div>
+              <div class="machine-min">мин. смена — ${machine.minHours} ч${free ? "" : `<br>свободна с ${escapeHtml(formatDate(machine.nextFreeDate) || "уточнения")}`}</div>
+              <button class="button button-primary machine-select" type="button" data-machine="${escapeHtml(machine.id)}" ${free ? "" : "disabled"}>${selected ? "Техника выбрана ✓" : free ? "Выбрать" : "Сейчас занята"}</button>
+            </div>
+          </article>`;
+        }).join("");
+      }
+
+      function renderMachineChoices() {
+        const free = state.config.machines.filter((machine) => machine.status === "свободна");
+        $("order-machine").innerHTML = free.map((machine) => `<option value="${escapeHtml(machine.id)}" ${machine.id === state.selectedId ? "selected" : ""}>${escapeHtml(machine.name)} · ${money.format(machine.rate)} ₽/ч</option>`).join("");
+      }
+
+      function renderZones() {
+        const current = $("zone-select").value;
+        $("zone-select").innerHTML = state.config.zones.map((zone) => `<option value="${escapeHtml(zone.id)}" ${zone.id === current ? "selected" : ""}>${escapeHtml(zone.name)} — ${money.format(zone.price)} ₽</option>`).join("");
+      }
+
+      function updateSelectedUI() {
+        const machine = selectedMachine();
+        $("summary-machine").textContent = machine ? machine.name : "Не выбрана";
+        if (machine) {
+          $("hours").min = machine.minHours;
+          if (!$("hours").value || Number($("hours").value) < machine.minHours) $("hours").value = machine.minHours;
+          $("hours-hint").textContent = `Минимальная смена — ${machine.minHours} ч`;
+          $("shift-hours").textContent = `${machine.minHours} ${hoursWord(machine.minHours)}`;
+        }
+        updateSummary();
+      }
+
+      function calculate() {
+        const machine = selectedMachine();
+        const zone = selectedZone();
+        const hours = Number($("hours").value);
+        if (!machine || !zone || !Number.isFinite(hours) || hours < machine.minHours) return null;
+        const work = machine.rate * hours;
+        const base = work + zone.price;
+        const upper = Math.ceil(base * (1 + Number(state.config.rangeExtraPercent || 0) / 100) / 100) * 100;
+        return { machine, zone, hours, work, base, upper };
+      }
+
+      function updateSummary() {
+        const result = calculate();
+        $("summary-hours").textContent = result ? `${result.hours} ${hoursWord(result.hours)}` : "—";
+        $("summary-work").textContent = result ? `${money.format(result.work)} ₽` : "—";
+        $("summary-delivery").textContent = result ? `${result.zone.name} · ${money.format(result.zone.price)} ₽` : "—";
+        $("price-range").textContent = result ? `от ${money.format(result.base)} до ${money.format(result.upper)} ₽` : "Укажите корректные часы";
+        if (!state.requestDirty) $("request-text").value = requestText();
+      }
+
+      function applyConfig() {
+        if (selectedMachine()?.status === "занята") state.selectedId = null;
+        renderHeader();
+        renderHero();
+        renderCatalog();
+        renderMachineChoices();
+        renderZones();
+        updateSelectedUI();
+      }
+
+      function selectMachine(id) {
+        const machine = state.config.machines.find((item) => item.id === id);
+        if (!machine || machine.status !== "свободна") return;
+        state.selectedId = id;
+        state.requestDirty = false;
+        $("hours").value = machine.minHours;
+        renderCatalog();
+        renderMachineChoices();
+        updateSelectedUI();
+        openOrder();
+      }
+
+      function openOrder(pushHistory = true) {
+        if (!selectedMachine() || selectedMachine().status !== "свободна") {
+          const firstFree = state.config.machines.find((machine) => machine.status === "свободна");
+          if (!firstFree) {
+            showToast("Сейчас нет свободной техники");
+            return;
+          }
+          state.selectedId = firstFree.id;
+          $("hours").value = firstFree.minHours;
+        }
+        if (!document.body.classList.contains("order-mode")) {
+          state.returnScroll = window.scrollY;
+          state.orderFromMain = pushHistory;
+        }
+        state.requestDirty = false;
+        renderCatalog();
+        renderMachineChoices();
+        updateSelectedUI();
+        document.body.classList.add("order-mode");
+        $("order-page").hidden = false;
+        if (pushHistory && location.hash !== "#order") history.pushState({ order: true }, "", "#order");
+        if (!pushHistory && location.hash !== "#order") history.replaceState({ order: true }, "", "#order");
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      }
+
+      function closeOrder(restoreScroll = true) {
+        document.body.classList.remove("order-mode");
+        $("order-page").hidden = true;
+        if (restoreScroll) requestAnimationFrame(() => window.scrollTo({ top: state.returnScroll, behavior: "instant" }));
+      }
+
+      function returnToCatalog() {
+        if (state.orderFromMain && history.state?.order) {
+          history.back();
+          return;
+        }
+        history.replaceState({ order: false }, "", `${location.pathname}${location.search}#catalog`);
+        state.orderFromMain = false;
+        closeOrder();
+      }
+
+      function clearPhotoUrls() {
+        state.photoUrls.forEach((url) => URL.revokeObjectURL(url));
+        state.photoUrls = [];
+      }
+
+      function renderPhotos() {
+        clearPhotoUrls();
+        state.photoUrls = state.files.map((file) => URL.createObjectURL(file));
+        $("photo-previews").innerHTML = state.files.map((file, index) => `<img class="photo-preview" src="${state.photoUrls[index]}" alt="Фото объекта ${index + 1}">`).join("") + (state.files.length ? '<button class="clear-photos" id="clear-photos" type="button">Удалить все</button>' : "");
+      }
+
+      function requestText() {
+        const result = calculate();
+        const machine = selectedMachine();
+        const zone = selectedZone();
+        if (!machine || !zone) return "Сначала выберите свободную технику.";
+        const hours = Number($("hours").value) || machine.minHours;
+        return [
+          "Здравствуйте! Хочу заказать спецтехнику.",
+          "",
+          `Компания: ${state.config.companyName}`,
+          `Техника: ${machine.name}`,
+          `Адрес: ${$("address").value.trim() || "—"}`,
+          `Дата: ${formatDate($("date").value) || "—"}`,
+          `Время: ${$("time").value || "—"}`,
+          `Продолжительность: ${hours} ${hoursWord(hours)}`,
+          `Зона доставки: ${zone.name}`,
+          `Доставка: ${money.format(zone.price)} ₽`,
+          `Предварительно: ${result ? `от ${money.format(result.base)} до ${money.format(result.upper)} ₽` : "требует уточнения"}`,
+          `Комментарий: ${$("comment").value.trim() || "Нет"}`,
+          `Фотографии: ${state.files.length ? `выбрано ${state.files.length}, прикреплю в этом чате` : "нет"}`
+        ].join("\n");
+      }
+
+      function openRequest() {
+        if (!state.requestDirty) $("request-text").value = requestText();
+        $("request-dialog").showModal();
+        document.body.classList.add("dialog-open");
+      }
+
+      function closeRequest() {
+        $("request-dialog").close();
+        document.body.classList.remove("dialog-open");
+      }
+
+      async function copyRequest() {
+        const text = $("request-text").value.trim();
+        if (!text) return;
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          $("request-text").focus();
+          $("request-text").select();
+          document.execCommand("copy");
+        }
+        showToast("Текст заявки скопирован");
+      }
+
+      function updateOwnerStats() {
+        const statuses = Array.from(document.querySelectorAll('#owner-machines [data-field="status"]')).map((input) => input.value);
+        $("owner-free-count").textContent = statuses.filter((status) => status === "свободна").length;
+        $("owner-busy-count").textContent = statuses.filter((status) => status === "занята").length;
+        $("owner-total-count").textContent = statuses.length;
+      }
+
+      function renderOwner() {
+        $("owner-phone").value = state.config.phone;
+        $("owner-telegram").value = state.config.telegram;
+        $("owner-machines").innerHTML = state.config.machines.map((machine) => `<article class="owner-machine" data-owner-machine="${escapeHtml(machine.id)}">
+          <div class="owner-machine-head"><img class="owner-machine-photo" src="${escapeHtml(safeMediaUrl(machine.photo) || fallbackImage)}" alt="${escapeHtml(machine.name)}" loading="lazy"><div><span class="owner-machine-type">ТЕХНИКА</span><h4>${escapeHtml(machine.name)}</h4><p class="owner-machine-purpose">${escapeHtml(machine.purpose)}</p></div></div>
+          <div class="owner-fields">
+            <div class="owner-field"><label>Цена за час<input type="number" data-field="rate" min="50" step="50" value="${Number(machine.rate)}" required></label></div>
+            <div class="owner-field"><label>Минимальная смена<input type="number" data-field="minHours" min="1" step="1" value="${Number(machine.minHours)}" required></label></div>
+          </div>
+          <div class="owner-status"><span class="field-label">Статус техники</span><input type="hidden" data-field="status" value="${escapeHtml(machine.status)}"><div class="owner-status-buttons"><button class="owner-status-button ${machine.status === "свободна" ? "active" : ""}" type="button" data-status-value="свободна" aria-pressed="${machine.status === "свободна"}">Свободна</button><button class="owner-status-button ${machine.status === "занята" ? "active" : ""}" type="button" data-status-value="занята" aria-pressed="${machine.status === "занята"}">Занята</button></div></div>
+          <div class="owner-field owner-date"><label>Ближайшая свободная дата<input type="date" data-field="nextFreeDate" value="${escapeHtml(machine.nextFreeDate)}" ${machine.status === "свободна" ? "disabled" : ""}></label></div>
+        </article>`).join("");
+        updateOwnerStats();
+      }
+
+      function readOwnerForm() {
+        if (!$("owner-form").reportValidity()) return null;
+        const draft = structuredClone(state.config);
+        draft.phone = $("owner-phone").value.trim();
+        draft.telegram = $("owner-telegram").value.trim().replace(/^@/, "");
+        document.querySelectorAll("[data-owner-machine]").forEach((row) => {
+          const machine = draft.machines.find((item) => item.id === row.dataset.ownerMachine);
+          machine.rate = Number(row.querySelector('[data-field="rate"]').value);
+          machine.minHours = Number(row.querySelector('[data-field="minHours"]').value);
+          machine.status = row.querySelector('[data-field="status"]').value;
+          machine.nextFreeDate = machine.status === "свободна" ? "" : row.querySelector('[data-field="nextFreeDate"]').value;
+        });
+        return draft;
+      }
+
+      function applyOwnerForm() {
+        const draft = readOwnerForm();
+        if (!draft) return false;
+        state.config = draft;
+        applyConfig();
+        return true;
+      }
+
+      function configFile(config) {
+        const string = (value) => JSON.stringify(String(value ?? ""));
+        const zones = config.zones.map((zone) => `    { id: ${string(zone.id)}, name: ${string(zone.name)}, price: ${Number(zone.price)} }`).join(",\n");
+        const machines = config.machines.map((machine) => `    {\n      id: ${string(machine.id)},\n      name: ${string(machine.name)},\n      purpose: ${string(machine.purpose)},\n      photo: ${string(machine.photo)},\n      rate: ${Number(machine.rate)},\n      minHours: ${Number(machine.minHours)},\n      status: ${string(machine.status)},\n      nextFreeDate: ${string(machine.nextFreeDate)}\n    }`).join(",\n");
+        return `// Данные компании. После сохранения файла обновите страницу.\n// index.html менять не нужно.\n\nwindow.SITE_CONFIG = {\n  // Название компании и город работы.\n  companyName: ${string(config.companyName)},\n  city: ${string(config.city)},\n\n  // Ссылка на логотип или пустая строка для текстового логотипа.\n  logoUrl: ${string(config.logoUrl)},\n  logoText: ${string(config.logoText)},\n\n  // Телефон и username Telegram без символа @.\n  phone: ${string(config.phone)},\n  telegram: ${string(config.telegram)},\n\n  // Надбавка верхней границы предварительной цены в процентах.\n  rangeExtraPercent: ${Number(config.rangeExtraPercent)},\n\n  // Фиксированные зоны доставки: название и стоимость в рублях.\n  zones: [\n${zones}\n  ],\n\n  // Техника: название, назначение, фото, ставка и минимум часов.\n  // status: только "свободна" или "занята".\n  // nextFreeDate: дата в формате ГГГГ-ММ-ДД для занятой машины, иначе пустая строка.\n  machines: [\n${machines}\n  ]\n};\n`;
+      }
+
+      document.addEventListener("error", (event) => {
+        if (event.target instanceof HTMLImageElement && event.target.src !== fallbackImage) event.target.src = fallbackImage;
+      }, true);
+
+      $("machine-grid").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-machine]");
+        if (button) selectMachine(button.dataset.machine);
+      });
+      $("header-calc").addEventListener("click", () => openOrder());
+      $("order-back").addEventListener("click", returnToCatalog);
+      $("order-machine").addEventListener("change", (event) => {
+        state.selectedId = event.target.value;
+        state.requestDirty = false;
+        const machine = selectedMachine();
+        if (machine) $("hours").value = machine.minHours;
+        renderCatalog();
+        updateSelectedUI();
+      });
+      window.addEventListener("popstate", () => {
+        if (location.hash === "#order") openOrder(false);
+        else if (document.body.classList.contains("order-mode")) {
+          state.orderFromMain = false;
+          closeOrder();
+        }
+      });
+      $("order-form").addEventListener("input", updateSummary);
+      $("order-form").addEventListener("change", (event) => {
+        const machine = selectedMachine();
+        if (event.target.id === "hours" && machine && Number(event.target.value) < machine.minHours) {
+          event.target.value = machine.minHours;
+          showToast(`Минимальная смена — ${machine.minHours} ч`);
+        }
+        updateSummary();
+      });
+      $("photos").addEventListener("change", (event) => {
+        state.files = Array.from(event.target.files || []).filter((file) => file.type.startsWith("image/"));
+        renderPhotos();
+        updateSummary();
+      });
+      $("photo-previews").addEventListener("click", (event) => {
+        if (event.target.id === "clear-photos") {
+          state.files = [];
+          $("photos").value = "";
+          renderPhotos();
+          updateSummary();
+        }
+      });
+      $("order-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const result = calculate();
+        if (!result || !event.currentTarget.checkValidity()) {
+          event.currentTarget.reportValidity();
+          if (!result) showToast("Проверьте количество часов и параметры заказа");
+          return;
+        }
+        openRequest();
+      });
+      $("request-text").addEventListener("input", () => state.requestDirty = true);
+      $("request-reset").addEventListener("click", () => {
+        state.requestDirty = false;
+        $("request-text").value = requestText();
+      });
+      $("request-close").addEventListener("click", closeRequest);
+      $("request-dialog").addEventListener("cancel", () => document.body.classList.remove("dialog-open"));
+      $("request-dialog").addEventListener("click", (event) => {
+        if (event.target === $("request-dialog")) closeRequest();
+      });
+      $("copy-request").addEventListener("click", copyRequest);
+      $("send-telegram").addEventListener("click", () => {
+        const username = state.config.telegram.replace(/^@/, "").trim();
+        const text = $("request-text").value.trim();
+        if (!/^[A-Za-z0-9_]+$/.test(username)) {
+          showToast("Проверьте Telegram владельца в config.js");
+          return;
+        }
+        if (!text) {
+          showToast("Введите текст заявки");
+          $("request-text").focus();
+          return;
+        }
+        $("telegram-link").href = `${telegramLink(username)}?text=${encodeURIComponent(text)}`;
+        $("telegram-link").click();
+        showToast("Заявка подготовлена. Прикрепите фотографии в Telegram.");
+      });
+
+      $("owner-open").addEventListener("click", () => {
+        renderOwner();
+        $("owner-dialog").showModal();
+        document.body.classList.add("dialog-open");
+      });
+      const closeOwner = () => {
+        $("owner-dialog").close();
+        document.body.classList.remove("dialog-open");
+      };
+      $("owner-close").addEventListener("click", closeOwner);
+      $("owner-site").addEventListener("click", closeOwner);
+      $("owner-dialog").addEventListener("cancel", () => document.body.classList.remove("dialog-open"));
+      $("owner-dialog").addEventListener("click", (event) => {
+        if (event.target === $("owner-dialog")) closeOwner();
+      });
+      $("owner-machines").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-status-value]");
+        if (!button) return;
+        const row = button.closest("[data-owner-machine]");
+        const status = button.dataset.statusValue;
+        row.querySelector('[data-field="status"]').value = status;
+        row.querySelectorAll("[data-status-value]").forEach((item) => {
+          const active = item.dataset.statusValue === status;
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-pressed", String(active));
+        });
+        const dateInput = row.querySelector('[data-field="nextFreeDate"]');
+        dateInput.disabled = status === "свободна";
+        if (status === "свободна") dateInput.value = "";
+        else if (!dateInput.value) {
+          const tomorrow = new Date();
+          tomorrow.setDate(tomorrow.getDate() + 1);
+          dateInput.value = localDate(tomorrow);
+        }
+        updateOwnerStats();
+      });
+      $("owner-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (applyOwnerForm()) {
+          closeOwner();
+          showToast("Изменения применены. Для публикации скачайте config.js.");
+        }
+      });
+      $("download-config").addEventListener("click", () => {
+        if (!applyOwnerForm()) return;
+        const blob = new Blob([configFile(state.config)], { type: "text/javascript;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "config.js";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("Файл config.js скачан. Замените им старый файл сайта.");
+      });
+      $("owner-reset").addEventListener("click", () => {
+        state.config = structuredClone(baseConfig);
+        state.selectedId = null;
+        applyConfig();
+        renderOwner();
+        showToast("Восстановлены данные из исходного config.js");
+      });
+
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      $("date").min = localDate();
+      $("date").value = localDate();
+      applyConfig();
+      if (location.hash === "#order") openOrder(false);
+    })();
+  </script>
+</body>
+</html>
