@@ -89,6 +89,7 @@
         return /^[a-z0-9][a-z0-9-]{0,63}$/.test(value) ? value : DEFAULT_SITE_ID;
       })();
       const ROLE_EMAILS = { owner: "owner@mosspecarenda.ru", developer: "developer@mosspecarenda.ru" };
+      const roleEmail = (role) => SITE_ID === DEFAULT_SITE_ID ? ROLE_EMAILS[role] : `${role}+${SITE_ID}@mosspecarenda.ru`;
       const DEFAULT_SITE = {
         companyName: "МосСпецАренда",
         city: "Москва и Московская область",
@@ -580,14 +581,14 @@
       }
 
       function saveRememberedAccess(role) {
-        localStorage.setItem(REMEMBERED_ACCESS_KEY, JSON.stringify({ role, email: ROLE_EMAILS[role], fingerprint: deviceFingerprint(), rememberedAt: new Date().toISOString() }));
+        localStorage.setItem(REMEMBERED_ACCESS_KEY, JSON.stringify({ role, siteId: SITE_ID, email: roleEmail(role), fingerprint: deviceFingerprint(), rememberedAt: new Date().toISOString() }));
       }
 
       function hasRememberedAccess(role) {
         if (!role) return false;
         try {
           const saved = JSON.parse(localStorage.getItem(REMEMBERED_ACCESS_KEY) || "null");
-          return saved?.role === role && saved?.fingerprint === deviceFingerprint();
+          return saved?.role === role && (!saved?.siteId || saved.siteId === SITE_ID) && saved?.fingerprint === deviceFingerprint();
         } catch {
           return false;
         }
@@ -603,7 +604,7 @@
           openAdmin(role, true);
           return;
         }
-        if (state.user && ROLE_EMAILS[role] === state.user.email?.toLowerCase()) {
+        if (state.user && roleEmail(role) === state.user.email?.toLowerCase()) {
           openAdmin(role);
           return;
         }
@@ -630,7 +631,10 @@
         $("auth-error").textContent = "";
         try {
           if (!state.client) throw new Error("Сначала подключите Supabase");
-          const { data, error } = await state.client.auth.signInWithPassword({ email: ROLE_EMAILS[role], password });
+          const { data: allowed, error: verifyError } = await state.client.rpc("ensure_site_user", { site_id: SITE_ID, role, password });
+          if (verifyError) throw verifyError;
+          if (!allowed) throw new Error("Неверный пароль для этого сайта");
+          const { data, error } = await state.client.auth.signInWithPassword({ email: roleEmail(role), password });
           if (error) throw error;
           state.user = data.user;
           state.role = role;
@@ -650,7 +654,7 @@
       }
 
       function openAdmin(role, fromRememberedDevice = false) {
-        if ((!state.user || state.user.email?.toLowerCase() !== ROLE_EMAILS[role]) && !fromRememberedDevice && !hasRememberedAccess(role)) {
+        if ((!state.user || state.user.email?.toLowerCase() !== roleEmail(role)) && !fromRememberedDevice && !hasRememberedAccess(role)) {
           openAuth(role);
           return;
         }
@@ -1051,7 +1055,7 @@
             for (const [secretKey, targetRole] of [["ownerPassword", "owner"], ["developerPassword", "developer"]]) {
               const password = state.secrets[secretKey];
               if (!password) continue;
-              const { error } = await state.client.rpc("developer_set_password", { target_email: ROLE_EMAILS[targetRole], new_password: password });
+              const { error } = await state.client.rpc("set_site_password", { site_id: SITE_ID, role: targetRole, new_password: password });
               if (error) throw new Error(`Данные сохранены, но пароль не изменён: ${error.message}`);
             }
             state.secrets = { ownerPassword: "", developerPassword: "" };
