@@ -631,9 +631,9 @@
         $("auth-error").textContent = "";
         try {
           if (!state.client) throw new Error("Сначала подключите Supabase");
-          const { data: allowed, error: verifyError } = await state.client.rpc("ensure_site_user", { site_id: SITE_ID, role, password });
-          if (verifyError) throw verifyError;
-          if (!allowed) throw new Error("Неверный пароль для этого сайта");
+          const { data: allowed, error: verifyError } = await state.client.rpc("ensure_site_user", { p_site_id: SITE_ID, p_role: role, p_password: password });
+          if (verifyError) console.warn("ensure_site_user:", verifyError.message);
+          if (!verifyError && !allowed) throw new Error("Неверный пароль для этого сайта");
           const { data, error } = await state.client.auth.signInWithPassword({ email: roleEmail(role), password });
           if (error) throw error;
           state.user = data.user;
@@ -1055,7 +1055,7 @@
             for (const [secretKey, targetRole] of [["ownerPassword", "owner"], ["developerPassword", "developer"]]) {
               const password = state.secrets[secretKey];
               if (!password) continue;
-              const { error } = await state.client.rpc("set_site_password", { site_id: SITE_ID, role: targetRole, new_password: password });
+              const { error } = await state.client.rpc("set_site_password", { p_site_id: SITE_ID, p_role: targetRole, p_new_password: password });
               if (error) throw new Error(`Данные сохранены, но пароль не изменён: ${error.message}`);
             }
             state.secrets = { ownerPassword: "", developerPassword: "" };
