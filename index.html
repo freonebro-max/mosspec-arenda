@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f3ee">
+  <meta name="description" content="Аренда спецтехники с предварительным расчётом стоимости и заявкой в Telegram.">
+  <title>Аренда спецтехники</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ee672b'/%3E%3Cpath d='M15 40h34v8H15zm5-17h12v17H20zm15-9h6v26h-6zm4 7h12v6H39z' fill='white'/%3E%3C/svg%3E">
+  <style>
+    :root{--orange:#e96328;--orange-dark:#c94e18;--orange-soft:#fff0e7;--ink:#19211c;--muted:#69736c;--line:#dfe3dc;--paper:#fff;--background:#f3f3ee;--dark:#172119;--green:#18845b;--green-soft:#e8f5ee;--telegram:#1689ae;--shadow:0 18px 45px rgba(25,33,28,.07)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:96px}body{margin:0;color:var(--ink);background:var(--background);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}body.dialog-open{overflow:hidden}button,input,select,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}img{display:block;max-width:100%}a{color:inherit;text-decoration:none}[hidden]{display:none!important}.container{width:min(1180px,calc(100% - 48px));margin-inline:auto}.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}.skip-link{position:fixed;left:16px;top:-80px;z-index:100;padding:12px 18px;color:#fff;background:var(--orange);border-radius:10px}.skip-link:focus{top:16px}:focus-visible{outline:3px solid rgba(233,99,40,.3);outline-offset:3px}.button{min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 20px;border:1px solid transparent;border-radius:13px;font-weight:750;transition:transform .2s,background .2s,border-color .2s}.button:hover{transform:translateY(-1px)}.button-primary{color:#fff;background:var(--orange);box-shadow:0 8px 20px rgba(233,99,40,.18)}.button-primary:hover{background:var(--orange-dark)}.button-secondary{color:var(--ink);background:#fff;border-color:var(--line)}.button-secondary:hover{border-color:#b9c2ba}.button:disabled{cursor:not-allowed;transform:none;color:#939b95;background:#edf0eb;border-color:#edf0eb;box-shadow:none}.button-telegram{color:#fff;background:var(--telegram)}.button-telegram:hover{background:#10718f}
+    .site-header{position:sticky;top:0;z-index:30;background:rgba(243,243,238,.94);border-bottom:1px solid rgba(215,220,213,.8);backdrop-filter:blur(16px)}.header-inner{min-height:78px;display:flex;align-items:center;gap:22px}.brand{display:flex;align-items:center;gap:11px;min-width:0;margin-right:auto}.brand-mark{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;overflow:hidden;color:#fff;background:var(--dark);border-radius:13px;font-size:12px;font-weight:850}.brand-mark img{width:100%;height:100%;object-fit:cover}.brand-copy{display:grid;line-height:1.2}.brand-name{font-size:16px;font-weight:850;letter-spacing:-.025em;white-space:nowrap}.brand-subtitle{margin-top:4px;color:var(--muted);font-size:10px;white-space:nowrap}.header-context{display:flex;align-items:center;gap:18px;color:#4d5951;font-size:12px;white-space:nowrap}.header-context span{display:inline-flex;align-items:center;gap:6px}.header-context svg{width:16px;height:16px}.work-dot{width:7px;height:7px;background:#22a568;border-radius:50%;box-shadow:0 0 0 4px rgba(34,165,104,.1)}.header-actions{display:flex;align-items:center;gap:9px}.header-telegram{margin-right:5px;color:var(--telegram);font-size:12px;font-weight:750;white-space:nowrap}.header-actions .button{min-height:43px;padding-inline:15px;font-size:12px}
+    .hero{padding:26px 0 0}.hero-card{position:relative;min-height:530px;overflow:hidden;color:#fff;background:var(--dark);border-radius:28px;box-shadow:0 22px 55px rgba(20,29,23,.14)}.hero-photo{position:absolute;top:0;bottom:0;left:34%;width:66%;height:100%;object-fit:cover;object-position:center}.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,24,18,.98)0%,rgba(15,24,18,.92)34%,rgba(15,24,18,.55)61%,rgba(15,24,18,.14)100%)}.hero-content{position:relative;z-index:1;max-width:650px;padding:62px 54px 52px}.eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;color:#b9c5bc;font-size:11px;font-weight:750}.eyebrow svg{width:16px;height:16px;color:#ff8a52}h1,h2,h3,h4,p{margin-top:0}h1{max-width:610px;margin-bottom:21px;font-size:clamp(42px,5vw,62px);line-height:1.03;letter-spacing:-.052em;font-weight:830}h1 span{display:block;color:#ff8041}.hero-lead{max-width:490px;margin-bottom:28px;color:#c0c9c2;font-size:16px;line-height:1.65}.hero-actions{display:flex;flex-wrap:wrap;gap:10px}.hero-actions .button-secondary{color:#fff;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.24)}.hero-actions .button-secondary:hover{background:rgba(255,255,255,.1)}.hero-facts{display:flex;flex-wrap:wrap;gap:34px;margin-top:44px}.hero-fact{display:grid;gap:2px}.hero-fact strong{font-size:20px;letter-spacing:-.03em}.hero-fact span{color:#aebbb0;font-size:11px}.hero-availability{position:absolute;right:20px;bottom:20px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:9px 12px;color:#27332b;background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.65);border-radius:11px;box-shadow:0 8px 22px rgba(0,0,0,.12);backdrop-filter:blur(10px);font-size:12px;font-weight:750}.availability-dot{width:7px;height:7px;background:#22a568;border-radius:50%}.benefits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;overflow:hidden;background:#fff;border:1px solid #e2e5df;border-radius:20px}.benefit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-width:0;padding:18px 16px;text-align:center}.benefit+.benefit{border-left:1px solid #e7eae4}.benefit-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;margin:0 auto;color:var(--orange);background:var(--orange-soft);border-radius:10px}.benefit-icon svg{width:18px;height:18px}.benefit strong{display:block;margin-bottom:2px;font-size:12px}.benefit>div>span{display:block;color:var(--muted);font-size:10px;line-height:1.4}
+    .catalog-section{padding:72px 0 64px}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:32px;margin-bottom:28px}.section-kicker{margin-bottom:10px;color:var(--orange-dark);font-size:11px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}h2{margin-bottom:0;font-size:clamp(30px,4vw,40px);line-height:1.12;letter-spacing:-.04em}.section-description{max-width:390px;margin-bottom:2px;color:var(--muted);font-size:13px}.machine-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.machine-card{overflow:hidden;background:#fff;border:1px solid #dfe4dc;border-radius:20px;transition:transform .2s,box-shadow .2s,border-color .2s}.machine-card:hover{transform:translateY(-3px);border-color:#c2cbc2;box-shadow:var(--shadow)}.machine-card.selected{border-color:var(--orange);box-shadow:0 0 0 2px rgba(233,99,40,.1)}.machine-card.busy:hover{transform:none;box-shadow:none}.machine-photo-wrap{height:190px;overflow:hidden;background:#e5e9e3}.machine-photo{width:100%;height:100%;object-fit:cover;transition:transform .3s}.machine-card:not(.busy):hover .machine-photo{transform:scale(1.025)}.machine-card.busy .machine-photo{filter:saturate(.55);opacity:.82}.machine-content{padding:17px}.machine-title-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.machine-name{margin:0;font-size:16px;line-height:1.25;letter-spacing:-.025em}.status{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;font-size:9px;font-weight:750}.status:before{content:"";width:6px;height:6px;border-radius:50%}.status.free{color:var(--green)}.status.free:before{background:#22a568}.status.busy{color:#828a84}.status.busy:before{background:#a0a8a2}.machine-purpose{min-height:60px;margin-bottom:15px;color:var(--muted);font-size:12px;line-height:1.5}.machine-rate{margin-bottom:3px;font-size:17px;font-weight:850;letter-spacing:-.025em}.machine-rate small,.machine-min{color:var(--muted);font-size:10px;font-weight:500;letter-spacing:0}.machine-min{min-height:30px;margin-bottom:13px;line-height:1.4}.machine-select{width:100%;min-height:42px;padding-inline:12px;border-radius:11px;font-size:12px;box-shadow:none}.machine-card.selected .machine-select{color:#fff;background:var(--dark)}.empty-catalog{grid-column:1/-1;padding:35px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:20px}
+    .process{padding:0 0 70px}.process-title{margin-bottom:20px;font-size:26px}.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.process-item{padding:22px;background:rgba(255,255,255,.55);border:1px solid #e0e4dd;border-radius:18px}.process-number{display:block;margin-bottom:10px;color:var(--orange);font-size:11px;font-weight:850}.process-item h3{margin-bottom:6px;font-size:16px}.process-item p{margin:0;color:var(--muted);font-size:12px}.site-footer{padding:27px 0;background:#fff;border-top:1px solid var(--line)}.footer-inner{display:flex;align-items:center;gap:22px}.footer-copy{color:var(--muted);font-size:12px}.footer-contacts{display:flex;align-items:center;gap:18px;margin-left:auto;font-size:12px;font-weight:750}.footer-telegram{color:var(--telegram)}.footer-access{display:grid;justify-items:start;gap:2px}.owner-link{padding:5px 0;color:var(--muted);background:none;border:0;font-size:12px;text-decoration:underline;text-underline-offset:3px}.owner-link.developer-link{font-size:10px;opacity:.85}
+    .order-mode #site-shell{display:none}.order-page{min-height:100vh;padding-bottom:60px;color:var(--ink);background:var(--background)}.order-nav{display:flex;align-items:center;gap:15px;padding-top:20px}.order-back{min-height:44px;display:inline-flex;align-items:center;gap:9px;padding:0 15px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;font-size:13px;font-weight:750}.order-back:hover{color:var(--orange-dark);border-color:var(--orange)}.order-nav-caption{color:var(--muted);font-size:12px}.order-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:30px 0 24px}.order-heading h2{font-size:clamp(32px,4vw,42px)}.order-heading p:last-child{margin:10px 0 0;color:var(--muted);font-size:13px}.shift-badge{display:flex;align-items:center;gap:10px;flex:0 0 auto;padding:13px 17px;background:#fff;border:1px solid #e0e4dd;border-radius:15px;box-shadow:var(--shadow)}.shift-badge:before{content:"";width:4px;height:30px;background:var(--orange);border-radius:4px}.shift-badge span{color:var(--muted);font-size:11px}.shift-badge strong{font-size:20px;letter-spacing:-.03em}.order-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,.8fr);gap:24px;align-items:start}.order-form{padding:25px;background:#fff;border:1px solid #e0e4dd;border-radius:24px;box-shadow:0 12px 35px rgba(25,33,28,.04)}.field{min-width:0}.field+.field,.form-row+.field,.field+.form-row,.form-row+.form-row{margin-top:18px}.form-row>.field+.field{margin-top:0}.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}.form-row:first-child{margin-top:0}label,.field-label{display:block;margin-bottom:7px;font-size:12px;font-weight:750}.optional{color:#8b948e;font-weight:500}input,select,textarea{width:100%;min-width:0;color:var(--ink);background:#fff;border:1px solid #d8dfd7;border-radius:14px;outline:none;transition:border-color .2s,box-shadow .2s}input,select{height:51px;padding:0 14px}select{cursor:pointer}textarea{min-height:102px;padding:13px 14px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(233,99,40,.1)}input:disabled,select:disabled,textarea:disabled{color:#949c96;background:#f1f3ef;cursor:not-allowed}input[type=file]{height:auto;min-height:45px;padding:10px;font-size:11px}input[type=date],input[type=time],input[type=number]{appearance:none}input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator{margin:0;opacity:.65}.field-hint{margin:6px 0 0;color:var(--muted);font-size:11px}.upload{position:relative;display:flex;align-items:center;gap:13px;min-height:80px;padding:14px;background:#fafbf8;border:1px dashed #c7d0c7;border-radius:16px;cursor:pointer}.upload:hover{border-color:var(--orange)}.upload input{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer}.upload-icon{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;color:var(--orange);background:var(--orange-soft);border-radius:12px}.upload-copy strong{display:block;font-size:13px}.upload-copy small{display:block;margin-top:3px;color:var(--muted);font-size:11px}.photo-previews{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}.photo-preview{width:60px;height:60px;object-fit:cover;border:1px solid var(--line);border-radius:10px}.clear-photos{align-self:center;padding:8px;color:var(--orange-dark);background:none;border:0;font-size:11px}.photo-note{margin:9px 0 0;color:var(--muted);font-size:11px;line-height:1.5}.summary{padding:25px;color:#f4f7f3;background:linear-gradient(150deg,#1b271e,#121a14);border:1px solid #26342a;border-radius:24px;box-shadow:0 16px 40px rgba(20,29,22,.12)}.summary-sticky{position:sticky;top:20px}.summary-kicker{margin-bottom:7px;color:#a5b2a8;font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}.summary h3{margin-bottom:23px;font-size:21px;letter-spacing:-.025em}.summary-lines{display:grid;gap:13px;padding-bottom:19px;border-bottom:1px solid #364239}.summary-line{display:flex;justify-content:space-between;gap:13px;color:#aab6ad;font-size:12px}.summary-line strong{max-width:58%;color:#f7f9f6;text-align:right;font-weight:700}.price-block{padding:21px 0 18px}.price-caption{margin-bottom:4px;color:#aab6ad;font-size:11px}.price-range{color:#ff9560;font-size:clamp(25px,2.6vw,33px);line-height:1.25;font-weight:850;letter-spacing:-.04em}.price-explain{margin:10px 0 0;color:#a3afa6;font-size:11px;line-height:1.55}.submit-button{width:100%;min-height:53px;padding-inline:14px}.summary-footnote{margin:11px 3px 0;color:#9eaaa1;text-align:center;font-size:10px;line-height:1.5}
+    dialog{color:var(--ink)}dialog::backdrop{background:rgba(17,24,19,.62);backdrop-filter:blur(5px)}.request-dialog{width:min(620px,calc(100% - 32px));max-height:90vh;padding:0;overflow:auto;background:#fff;border:0;border-radius:24px;box-shadow:0 30px 90px rgba(0,0,0,.25)}.request-head{display:flex;align-items:center;gap:12px;padding:20px 22px}.request-logo{width:40px;height:40px;display:grid;place-items:center;color:#fff;background:var(--telegram);border-radius:50%}.request-title{min-width:0}.request-title h3{margin:0 0 2px;font-size:17px}.request-title span{color:var(--muted);font-size:11px}.dialog-close{width:38px;height:38px;display:grid;place-items:center;margin-left:auto;flex:0 0 38px;color:var(--muted);background:transparent;border:0;border-radius:10px}.dialog-close:hover{color:var(--ink);background:#f0f2ee}.request-body{padding:20px 22px;background:#eaf3f5}.request-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px}.request-tools label{margin:0;color:#52645b;font-size:11px}.request-reset{padding:4px 0;color:var(--telegram);background:none;border:0;font-size:11px}.request-text{min-height:275px;padding:18px;color:#26372e;background:#fff;border:0;border-radius:18px;box-shadow:0 4px 14px rgba(33,61,65,.05);font-family:inherit;font-size:13px;line-height:1.55;resize:vertical}.request-text:focus{box-shadow:0 0 0 3px rgba(22,137,174,.13)}.request-meta{margin-top:8px;color:#71847a;text-align:right;font-size:10px}.request-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:18px 22px 10px}.request-actions .button{padding-inline:12px;font-size:12px}.request-footnote{margin:0;padding:0 22px 19px;color:var(--muted);text-align:center;font-size:10px}
+    .owner-dialog,.admin-dialog{width:min(1160px,calc(100% - 32px));max-height:92vh;padding:0;background:var(--background);border:0;border-radius:24px;box-shadow:0 30px 100px rgba(0,0,0,.25)}.owner-header{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:14px;padding:18px 24px;background:rgba(243,243,238,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.owner-brand{display:flex;align-items:center;gap:11px;margin-right:auto}.owner-brand-mark{width:38px;height:38px;display:grid;place-items:center;color:#fff;background:var(--dark);border-radius:11px}.owner-brand strong{display:block;font-size:14px}.owner-brand span{display:block;margin-top:2px;color:var(--muted);font-size:10px}.owner-header .button{min-height:42px;font-size:11px}.owner-body{padding:24px}.owner-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}.owner-heading h2{font-size:32px}.owner-heading p:last-child{margin:9px 0 0;color:var(--muted);font-size:12px}.owner-notice{display:flex;align-items:start;gap:10px;margin-bottom:20px;padding:13px 15px;color:#765139;background:var(--orange-soft);border:1px solid #f0d6c4;border-radius:14px;font-size:11px}.owner-notice svg{flex:0 0 auto;margin-top:1px;width:17px;height:17px}.owner-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}.owner-stat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:17px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:17px}.owner-stat-icon{width:36px;height:36px;display:grid;place-items:center;margin:0 auto;color:var(--green);background:var(--green-soft);border-radius:11px}.owner-stat:nth-child(2) .owner-stat-icon{color:#a17a25;background:#faf2dc}.owner-stat:nth-child(3) .owner-stat-icon{color:var(--orange);background:var(--orange-soft)}.owner-stat strong{display:block;font-size:23px;line-height:1}.owner-stat>div>span{display:block;margin-top:5px;color:var(--muted);font-size:11px}.benefit .benefit-icon,.owner-stat .owner-stat-icon{display:grid;place-items:center;margin:0 auto}.owner-contacts{margin-bottom:22px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:18px}.owner-section-title{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:14px}.owner-section-title h3{margin:0;font-size:17px}.owner-section-title span{color:var(--muted);font-size:10px}.owner-contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.owner-field{min-width:0}.owner-field label{color:#59665d;font-size:11px}.owner-field input,.owner-field textarea{height:45px;border-radius:12px;font-size:13px}.owner-field textarea{height:auto;min-height:76px}.owner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.owner-machine{position:relative;padding:18px;background:#fff;border:1px solid var(--line);border-radius:19px}.owner-machine-head{display:flex;align-items:center;gap:13px}.owner-machine-photo{width:102px;height:82px;flex:0 0 102px;object-fit:cover;border-radius:13px;background:#e6eae4}.owner-machine-type{display:block;margin-bottom:4px;color:var(--orange-dark);font-size:9px;font-weight:850;letter-spacing:.08em}.owner-machine h4{margin:0 0 5px;font-size:16px}.owner-machine-purpose{margin:0;color:var(--muted);font-size:10px;line-height:1.45}.owner-fields{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px}.owner-status{margin-top:14px}.owner-status-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.owner-status-button{min-height:40px;color:var(--muted);background:#f6f7f4;border:1px solid #e0e4dd;border-radius:11px;font-size:11px;font-weight:750}.owner-status-button.active[data-status-value=свободна]{color:var(--green);background:var(--green-soft);border-color:#b9ddca}.owner-status-button.active[data-status-value=занята]{color:#9c571e;background:#fff0e3;border-color:#e9c6a7}.owner-date{margin-top:12px}.owner-actions{position:sticky;bottom:0;z-index:3;display:flex;flex-wrap:wrap;gap:9px;padding:16px 24px;background:rgba(243,243,238,.97);border-top:1px solid var(--line);backdrop-filter:blur(12px)}.owner-actions .button{min-height:44px;font-size:11px}.owner-reset{margin-left:auto;color:var(--muted);background:transparent;border-color:transparent}
+    .auth-dialog{width:min(480px,calc(100% - 32px));padding:0;border:0;border-radius:22px;background:var(--background);box-shadow:0 25px 80px rgba(0,0,0,.25)}.auth-head{display:flex;align-items:center;gap:12px;padding:20px 22px;background:#fff;border-bottom:1px solid var(--line)}.auth-head h2{margin:0;font-size:20px}.auth-body{padding:22px}.auth-body .button{width:100%;margin-top:12px}.auth-note{margin:0 0 14px;color:var(--muted);font-size:12px}.auth-error{min-height:18px;margin:8px 0 0;color:#b6422c;font-size:11px}.connection-status{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:9px;background:#edf0eb;color:var(--muted);font-size:10px;font-weight:750}.connection-status.online{color:var(--green);background:var(--green-soft)}.connection-status.offline{color:#9c571e;background:#fff0e3}.builder-section{margin-bottom:20px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:18px}.builder-section>h3{margin-bottom:6px;font-size:18px}.builder-description{margin-bottom:17px;color:var(--muted);font-size:11px}.builder-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.builder-grid .full{grid-column:1/-1}.field-help{display:block;margin-top:5px;color:#7b867e;font-size:10px;line-height:1.45}.field-label-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.small-action{min-height:35px;padding:0 11px;color:var(--orange-dark);background:var(--orange-soft);border:1px solid #f0d6c4;border-radius:10px;font-size:10px;font-weight:750}.small-action:hover{background:#ffe3d2}.danger-action{color:#b6422c;background:#fff3ef;border-color:#efcfc4}.machine-delete{position:absolute;right:12px;top:12px;z-index:2;width:32px;height:32px;display:grid;place-items:center;color:#a45b4b;background:rgba(255,255,255,.92);border:1px solid #edd6cf;border-radius:10px}.machine-delete:hover{color:#b6422c;background:#fff3ef}.image-input-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}.image-input-row .button{min-height:45px;padding-inline:12px;font-size:10px}.image-preview-wide{width:100%;height:130px;object-fit:cover;margin-bottom:12px;border-radius:13px;background:#e6eae4}.zone-row{display:grid;grid-template-columns:1.4fr .7fr auto;gap:10px;align-items:end;margin-bottom:11px;padding-bottom:11px;border-bottom:1px solid #edf0eb}.zone-row:last-of-type{border-bottom:0}.builder-divider{margin:18px 0;border:0;border-top:1px solid #e6eae4}.benefit-editor{padding:13px 0;border-top:1px solid #edf0eb}.benefit-editor:first-of-type{border-top:0}.benefit-editor strong{display:block;margin-bottom:9px;font-size:12px}.save-status{margin-left:auto;color:var(--muted);font-size:10px}.hidden-input{display:none!important}.text-muted{color:var(--muted)}
+    .toast{position:fixed;left:50%;bottom:22px;z-index:100;width:max-content;max-width:calc(100% - 32px);padding:12px 17px;color:#fff;background:#202a24;border-radius:12px;box-shadow:0 12px 35px rgba(0,0,0,.2);transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;font-size:12px;text-align:center}.toast.visible{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:1100px){.header-context{display:none}.machine-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.machine-photo-wrap{height:230px}.benefits{grid-template-columns:repeat(2,1fr)}.benefit:nth-child(3){border-left:0;border-top:1px solid #e7eae4}.benefit:nth-child(4){border-top:1px solid #e7eae4}.order-layout{grid-template-columns:minmax(0,1.25fr) minmax(290px,.8fr);gap:18px}}
+    @media(max-width:900px){.header-telegram{display:none}.hero-content{padding:50px 38px}.hero-card{min-height:510px}.order-layout{grid-template-columns:1fr}.summary-sticky{position:static}.owner-grid{grid-template-columns:1fr}}
+    @media(max-width:640px){.container{width:calc(100% - 28px)}.header-inner{min-height:68px;gap:10px}.brand-mark{width:40px;height:40px;flex-basis:40px}.brand-name{max-width:170px;overflow:hidden;text-overflow:ellipsis;font-size:14px}.brand-subtitle{max-width:165px;overflow:hidden;text-overflow:ellipsis;font-size:9px}.header-actions .button{min-height:40px;padding-inline:12px;font-size:11px}#header-calc{display:none}.hero{padding-top:14px}.hero-card{min-height:580px;border-radius:22px}.hero-photo{left:0;width:100%;object-position:62% center}.hero-shade{background:linear-gradient(180deg,rgba(15,24,18,.96)0%,rgba(15,24,18,.84)48%,rgba(15,24,18,.4)100%)}.hero-content{padding:34px 24px}h1{font-size:38px}.hero-lead{font-size:14px}.hero-actions{display:grid}.hero-actions .button{width:100%}.hero-facts{gap:20px;margin-top:30px}.hero-fact strong{font-size:17px}.hero-fact span{font-size:9px}.hero-availability{right:14px;bottom:14px;padding:8px 10px;font-size:11px}.benefits{border-radius:17px}.benefit{padding:14px 12px;gap:9px}.benefit-icon{width:31px;height:31px;flex-basis:31px}.benefit strong{font-size:10px}.benefit span{font-size:9px}.catalog-section{padding:52px 0 46px}.section-heading{display:block}.section-description{margin-top:12px}.machine-grid{grid-template-columns:1fr}.machine-photo-wrap{height:220px}.machine-purpose{min-height:0}.process{padding-bottom:50px}.process-grid{grid-template-columns:1fr;gap:10px}.process-item{padding:17px}.footer-inner{align-items:flex-start;flex-wrap:wrap;gap:12px}.footer-copy{width:100%}.footer-contacts{margin-left:0;flex-wrap:wrap;gap:12px}.order-nav{padding-top:14px}.order-nav-caption{display:none}.order-back{width:100%;justify-content:center}.order-heading{align-items:flex-start;margin:24px 0 18px}.order-heading h2{font-size:30px}.order-heading p:last-child{font-size:12px}.shift-badge{padding:9px 11px;gap:7px}.shift-badge:before{height:25px}.shift-badge span{display:none}.shift-badge strong{font-size:15px;white-space:nowrap}.order-form,.summary{padding:18px;border-radius:20px}.form-row{grid-template-columns:1fr;gap:18px}input,select{height:52px;font-size:16px}textarea{font-size:16px}.request-dialog{width:100%;max-width:none;max-height:92vh;margin:auto 0 0;border-radius:22px 22px 0 0}.request-actions{grid-template-columns:1fr}.request-text{min-height:260px;font-size:14px}.owner-dialog,.admin-dialog{width:100%;max-width:none;max-height:94vh;margin:auto 0 0;border-radius:22px 22px 0 0}.owner-header{padding:14px 16px}.owner-header .button{padding-inline:11px;font-size:0}.owner-header #admin-site:after{content:"К сайту";font-size:11px}.owner-header #admin-logout:after{content:"Выйти";font-size:11px}.owner-body{padding:17px 14px}.owner-heading h2{font-size:28px}.owner-stats{gap:8px}.owner-stat{padding:12px 9px;gap:7px}.owner-stat-icon{width:30px;height:30px;flex-basis:30px}.owner-stat strong{font-size:21px}.owner-stat span{font-size:9px}.owner-contact-grid,.builder-grid{grid-template-columns:1fr}.owner-actions{padding:12px 14px}.owner-actions .button{flex:1 1 100%}.owner-reset{margin-left:0}.zone-row{grid-template-columns:1fr 1fr}.zone-row .small-action{grid-column:1/-1}.image-input-row{grid-template-columns:1fr}.auth-dialog{width:100%;max-width:none;max-height:92vh;margin:auto 0 0;border-radius:22px 22px 0 0}.save-status{width:100%;margin-left:0}}
+    @media(max-width:380px){.brand-name{max-width:138px}.brand-subtitle{max-width:135px}.header-actions .button{padding-inline:10px}h1{font-size:34px}.benefit{display:block}.benefit-icon{margin-bottom:8px}.owner-fields{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m5-5-5 5 5 5"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-7.4 18-4.2-7.1L3 10.4 21 3Zm0 0-11.6 10.9.3 5.1"/></symbol><symbol id="i-machine" viewBox="0 0 24 24"><path d="M3 16h18v4H3zM6 10h6v6H6zm7-6h3v12h-3zm2 4h5v4h-5"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h4l1.5-2h5L16 7h4v13H4z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.3 4.3L19 6.8"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.2"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-8 0 1 14h8l1-14M10 11v6m4-6v6"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <div id="site-shell">
+    <header class="site-header"><div class="container header-inner">
+      <a class="brand" href="#top" aria-label="На главную"><span class="brand-mark" id="brand-mark"><span id="brand-text">МСА</span></span><span class="brand-copy"><span class="brand-name" id="brand-name"></span><span class="brand-subtitle" id="brand-subtitle"></span></span></a>
+      <div class="header-context"><span><svg class="icon"><use href="#i-pin"/></svg><span id="header-city"></span></span><span><i class="work-dot"></i><span id="work-schedule"></span></span></div>
+      <div class="header-actions"><a class="header-telegram" data-telegram href="#" target="_blank" rel="noopener"><span data-telegram-text></span></a><button class="button button-secondary" id="header-calc" type="button">Рассчитать стоимость</button><a class="button button-primary" data-telegram href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-send"/></svg>Написать в Telegram</a></div>
+    </div></header>
+    <main id="main">
+      <section class="hero" id="top"><div class="container">
+        <div class="hero-card"><img class="hero-photo" id="hero-photo" alt="Спецтехника компании" fetchpriority="high"><div class="hero-shade"></div><div class="hero-content">
+          <p class="eyebrow"><svg class="icon"><use href="#i-pin"/></svg><span id="hero-city"></span></p>
+          <h1><span id="hero-title" style="color:white"></span><span id="hero-accent"></span></h1>
+          <p class="hero-lead" id="hero-lead"></p>
+          <div class="hero-actions"><a class="button button-primary" href="#catalog">Подобрать технику<svg class="icon"><use href="#i-arrow"/></svg></a><a class="button button-secondary" data-telegram href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-send"/></svg>Написать владельцу</a></div>
+          <div class="hero-facts"><div class="hero-fact"><strong id="hero-machine-count"></strong><span>единицы техники</span></div><div class="hero-fact"><strong id="hero-min-shift"></strong><span>минимальная смена</span></div><div class="hero-fact"><strong id="hero-zone-count"></strong><span>зоны доставки</span></div></div>
+        </div><div class="hero-availability"><span class="availability-dot"></span><span id="availability-value"></span></div></div>
+        <div class="benefits" id="benefits"></div>
+      </div></section>
+      <section class="catalog-section" id="catalog"><div class="container"><div class="section-heading"><div><p class="section-kicker" id="catalog-kicker"></p><h2 id="catalog-title"></h2></div><p class="section-description" id="catalog-description"></p></div><div class="machine-grid" id="machine-grid"></div></div></section>
+      <section class="process"><div class="container"><h2 class="process-title" id="process-title"></h2><div class="process-grid" id="process-grid"></div></div></section>
+    </main>
+    <footer class="site-footer"><div class="container footer-inner"><div class="footer-copy" id="footer-copy"></div><div class="footer-contacts"><a data-phone href="tel:"><span data-phone-text></span></a><a class="footer-telegram" data-telegram href="#" target="_blank" rel="noopener"><span data-telegram-text></span></a></div><div class="footer-access"><button class="owner-link" id="owner-open" type="button">Для владельца</button><button class="owner-link developer-link" id="developer-open" type="button">Для разработчика</button></div></div></footer>
+  </div>
+
+  <section class="order-page" id="order-page" hidden>
+    <div class="container order-nav"><button class="order-back" id="order-back" type="button"><svg class="icon"><use href="#i-back"/></svg>Назад к технике</button><span class="order-nav-caption">Введённые данные сохранятся при возврате</span></div>
+    <div class="container"><div class="order-heading"><div><p class="section-kicker" id="order-kicker"></p><h2 id="order-title"></h2><p id="order-subtitle"></p></div><div class="shift-badge"><span>Мин. смена</span><strong id="shift-hours">4 часа</strong></div></div>
+      <div class="order-layout"><form class="order-form" id="order-form" novalidate>
+        <div class="field"><label for="order-machine">Выбранная техника</label><select id="order-machine" name="machine" required></select></div>
+        <div class="field"><label for="address">Адрес объекта</label><input id="address" name="address" type="text" placeholder="Город, улица, дом или ориентир" autocomplete="street-address" required></div>
+        <div class="form-row"><div class="field"><label for="date">Дата начала работ</label><input id="date" name="date" type="date" required></div><div class="field"><label for="time">Желаемое время подачи</label><input id="time" name="time" type="time" value="09:00" required></div></div>
+        <div class="form-row"><div class="field"><label for="hours">Количество часов</label><input id="hours" name="hours" type="number" min="4" step="1" value="4" inputmode="numeric" required><p class="field-hint" id="hours-hint">Не меньше минимальной смены</p></div><div class="field"><label for="zone-select">Зона доставки</label><select id="zone-select" name="zone" required></select></div></div>
+        <div class="field"><label for="comment">Комментарий <span class="optional">— необязательно</span></label><textarea id="comment" name="comment" placeholder="Например: нужно подготовить площадку под фундамент"></textarea></div>
+        <div class="field"><span class="field-label">Фото объекта и подъезда <span class="optional">— необязательно</span></span><label class="upload"><input id="photos" type="file" accept="image/*" multiple><span class="upload-icon"><svg class="icon"><use href="#i-camera"/></svg></span><span class="upload-copy"><strong>Добавить фотографии</strong><small>Можно выбрать несколько изображений</small></span></label><div class="photo-previews" id="photo-previews"></div><p class="photo-note">Фото останутся на вашем устройстве. После перехода в Telegram прикрепите их в чат ещё раз.</p></div>
+      </form><aside class="summary" aria-label="Расчёт стоимости"><div class="summary-sticky"><p class="summary-kicker">Расчёт заказа</p><h3>Итоговая стоимость</h3><div class="summary-lines"><div class="summary-line"><span>Техника</span><strong id="summary-machine">Не выбрана</strong></div><div class="summary-line"><span>Продолжительность</span><strong id="summary-hours">—</strong></div><div class="summary-line"><span>Стоимость аренды</span><strong id="summary-work">—</strong></div><div class="summary-line"><span>Доставка</span><strong id="summary-delivery">—</strong></div></div><div class="price-block" aria-live="polite"><div class="price-caption">Предварительно</div><div class="price-range" id="price-range">—</div><p class="price-explain">Точная цена зависит от подъезда и условий на объекте. Владелец подтвердит её после проверки заявки и фотографий.</p></div><button class="button button-primary submit-button" id="submit-button" type="submit" form="order-form"><svg class="icon"><use href="#i-send"/></svg>Проверить и отправить</button><p class="summary-footnote">Сначала откроется окно с полным текстом заявки. Его можно будет изменить.</p></div></aside></div>
+    </div>
+  </section>
+
+  <dialog class="request-dialog" id="request-dialog" aria-labelledby="request-title"><div class="request-head"><span class="request-logo"><svg class="icon"><use href="#i-send"/></svg></span><div class="request-title"><h3 id="request-title">Заявка для Telegram</h3><span data-telegram-text></span></div><button class="dialog-close" id="request-close" type="button" aria-label="Закрыть"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="request-body"><div class="request-tools"><label for="request-text">Проверьте сообщение — его можно изменить</label><button class="request-reset" id="request-reset" type="button">Собрать заново</button></div><textarea class="request-text" id="request-text" aria-label="Текст заявки"></textarea><div class="request-meta">В Telegram уйдёт именно этот текст ✓✓</div></div><div class="request-actions"><button class="button button-secondary" id="copy-request" type="button"><svg class="icon"><use href="#i-copy"/></svg>Скопировать заявку</button><button class="button button-telegram" id="send-telegram" type="button"><svg class="icon"><use href="#i-send"/></svg>Открыть Telegram</button></div><p class="request-footnote">После перехода прикрепите фотографии в чат и нажмите «Отправить».</p></dialog>
+
+  <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title"><div class="auth-head"><span class="request-logo"><svg class="icon"><use href="#i-machine"/></svg></span><div><h2 id="auth-title">Вход</h2><span class="text-muted" id="auth-subtitle"></span></div><button class="dialog-close" id="auth-close" type="button" aria-label="Закрыть"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="auth-body" id="auth-body"></div></dialog>
+
+  <dialog class="admin-dialog" id="admin-dialog" aria-labelledby="admin-title"><div class="owner-header"><div class="owner-brand"><span class="owner-brand-mark"><svg class="icon"><use href="#i-machine"/></svg></span><div><strong id="admin-company"></strong><span id="admin-role-label"></span></div></div><button class="button button-secondary" id="admin-site" type="button"><svg class="icon"><use href="#i-back"/></svg>Открыть клиентскую страницу</button><button class="button button-secondary" id="admin-logout" type="button">Выйти</button><button class="dialog-close" id="admin-close" type="button" aria-label="Закрыть"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="owner-body" id="admin-body"></div><div class="owner-actions"><button class="button button-primary" id="admin-apply" type="button">Применить изменения</button><button class="button button-secondary" id="admin-reset" type="button">Отменить изменения</button><span class="save-status" id="save-status"></span></div></dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div><a id="telegram-link" href="#" target="_blank" rel="noopener" hidden></a>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const PUBLIC_SUPABASE_URL = "https://rnazeuecdvbtyhbnkwdh.supabase.co";
+      const PUBLIC_SUPABASE_ANON_KEY = "sb_publishable_QmdfDWqv8LtG0bClIiC26Q_NCJslWNF";
+      const ROLE_EMAILS = { owner: "owner@mosspecarenda.ru", developer: "developer@mosspecarenda.ru" };
+      const DEFAULT_SITE = {
+        companyName: "МосСпецАренда",
+        city: "Москва и Московская область",
+        workAddress: "Подача по Москве и Московской области",
+        workSchedule: "Заявки через Telegram",
+        logoUrl: "",
+        logoText: "МСА",
+        heroPhoto: "https://commons.wikimedia.org/wiki/Special:FilePath/Orange_excavator_(Unsplash).jpg?width=1600",
+        heroTitle: "Техника на объект.",
+        heroAccent: "Без лишних звонков.",
+        heroLead: "Выберите машину, укажите адрес и получите предварительный расчёт аренды с доставкой.",
+        phone: "+7 (999) 123-45-67",
+        telegram: "mosspecarenda_demo",
+        rangeExtraPercent: 15,
+        zones: [
+          { id: "mkad", name: "В пределах МКАД", price: 7000 },
+          { id: "mkad-15", name: "До 15 км от МКАД", price: 10000 },
+          { id: "mkad-40", name: "До 40 км от МКАД", price: 15000 }
+        ],
+        machines: [
+          { id: "excavator", name: "Гусеничный экскаватор", purpose: "Выкопать котлован, траншею или септик", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Orange_excavator_(Unsplash).jpg?width=1600", rate: 2200, minHours: 4, status: "свободна", nextFreeDate: "" },
+          { id: "backhoe-loader", name: "Экскаватор-погрузчик", purpose: "Копать, грузить грунт и расчищать участок", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/JCB_3CX_ECO_backhoe_loader_at_VDNKh,_Moscow.jpg?width=1400", rate: 2000, minHours: 4, status: "занята", nextFreeDate: "2026-12-04" },
+          { id: "dump-truck", name: "Самосвал", purpose: "Вывезти грунт или привезти щебень и песок", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Kamaz_dump_truck_in_Moscow.jpg?width=1400", rate: 1700, minHours: 4, status: "свободна", nextFreeDate: "" },
+          { id: "crane", name: "Автокран", purpose: "Поднять и перенести стройматериалы или конструкции", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Liebherr_mobile_crane_in_Munich.jpg?width=1400", rate: 2200, minHours: 8, status: "свободна", nextFreeDate: "" }
+        ],
+        texts: {
+          brandSubtitle: "Аренда спецтехники с подачей",
+          catalogKicker: "Наш парк",
+          catalogTitle: "Выберите технику под задачу",
+          catalogDescription: "Фотография, назначение, ставка и доступность. Занятую машину выбрать нельзя.",
+          processTitle: "Как это работает",
+          orderKicker: "Оформление заявки",
+          orderTitle: "Укажите детали работы",
+          orderSubtitle: "Заполните параметры объекта — предварительная сумма пересчитается автоматически.",
+          footerText: "{company} · {city}",
+          benefits: [
+            { title: "Техника под задачу", text: "Понятное назначение каждой машины", icon: "machine" },
+            { title: "Фиксированная подача", text: "По Москве и Московской области", icon: "pin" },
+            { title: "Понятные условия", text: "Минимальная смена видна сразу", icon: "clock" },
+            { title: "Фото объекта", text: "Помогает оценить подъезд и работы", icon: "camera" }
+          ],
+          process: [
+            { title: "Выберите", text: "Свободную машину и параметры работы." },
+            { title: "Проверьте", text: "Диапазон цены и текст будущей заявки." },
+            { title: "Отправьте", text: "Готовое обращение владельцу в Telegram." }
+          ]
+        }
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+      const clone = (value) => structuredClone(value);
+      const money = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 });
+      const state = {
+        site: clone(DEFAULT_SITE), draft: null, role: null, client: null, user: null, channel: null,
+        connection: { status: "offline", message: "Не подключено" }, dirty: false, saving: false,
+        adminOpen: false, authRole: null, pendingCloud: null, files: [], photoUrls: [],
+        selectedId: null, requestDirty: false, orderFromMain: false, returnScroll: 0,
+        secrets: { ownerPassword: "", developerPassword: "" }, toastTimer: null
+      };
+
+      const escapeHtml = (value) => String(value ?? "").replace(/[&<>'"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[char]);
+      const safeMediaUrl = (value) => /^(https:\/\/|http:\/\/|data:image\/)/i.test(String(value || "")) ? String(value) : "";
+      const phoneLink = (value) => `tel:+${String(value || "").replace(/\D/g, "")}`;
+      const telegramLink = (value) => `https://t.me/${encodeURIComponent(String(value || "").replace(/^@/, "").trim())}`;
+      const localDate = (date = new Date()) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+      const formatDate = (value) => {
+        if (!value) return "";
+        const date = new Date(`${value}T00:00:00`);
+        return Number.isNaN(date.getTime()) ? String(value) : new Intl.DateTimeFormat("ru-RU").format(date);
+      };
+      const selectedMachine = () => state.site.machines.find((machine) => machine.id === state.selectedId);
+      const selectedZone = () => state.site.zones.find((zone) => zone.id === $("zone-select").value) || state.site.zones[0];
+      const hoursWord = (count) => {
+        const mod10 = count % 10, mod100 = count % 100;
+        if (mod10 === 1 && mod100 !== 11) return "час";
+        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return "часа";
+        return "часов";
+      };
+      const pluralFree = (count) => {
+        const mod10 = count % 10, mod100 = count % 100;
+        if (mod10 === 1 && mod100 !== 11) return "свободна";
+        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return "свободны";
+        return "свободно";
+      };
+      const fallbackImage = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750"><rect width="1200" height="750" fill="#e7ebe5"/><g fill="none" stroke="#e96328" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M290 530h570v90H290zM400 350h190v180H400zM610 160h75v450h-75zM660 250h240v90H660z"/></g><text x="600" y="700" text-anchor="middle" font-family="Arial" font-size="28" fill="#65706b">Фотография техники</text></svg>`);
+      const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+      const template = (value) => String(value || "").replaceAll("{company}", state.site.companyName).replaceAll("{city}", state.site.city);
+
+      function mergeDefaults(base, incoming) {
+        if (Array.isArray(base)) return Array.isArray(incoming) ? incoming : base;
+        if (base && typeof base === "object") {
+          const output = {};
+          Object.keys(base).forEach((key) => output[key] = mergeDefaults(base[key], incoming && typeof incoming === "object" ? incoming[key] : undefined));
+          return output;
+        }
+        return incoming === undefined || incoming === null ? base : incoming;
+      }
+
+      function setPath(object, path, value) {
+        const parts = path.split(".");
+        let target = object;
+        for (let index = 0; index < parts.length - 1; index++) {
+          const key = parts[index];
+          if (Array.isArray(target)) target = target.find((item) => item.id === key) || target[Number(key)];
+          else target = target[key];
+          if (!target) return;
+        }
+        const last = parts.at(-1);
+        if (Array.isArray(target)) {
+          const item = target.find((entry) => entry.id === last) || target[Number(last)];
+          if (item) Object.assign(item, value);
+        } else target[last] = value;
+      }
+
+      function showToast(message) {
+        clearTimeout(state.toastTimer);
+        $("toast").textContent = message;
+        $("toast").classList.add("visible");
+        state.toastTimer = setTimeout(() => $("toast").classList.remove("visible"), 4200);
+      }
+
+      async function withTimeout(promise, milliseconds = 10000) {
+        let timer;
+        try {
+          return await Promise.race([
+            promise,
+            new Promise((_, reject) => timer = setTimeout(() => reject(new Error("Время ожидания Supabase истекло. Проверьте URL, ключ и SQL.")), milliseconds))
+          ]);
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      function renderHeader() {
+        const site = state.site;
+        document.title = `${site.companyName} — аренда спецтехники`;
+        $("brand-name").textContent = site.companyName;
+        $("brand-subtitle").textContent = site.texts.brandSubtitle;
+        $("header-city").textContent = site.city;
+        $("work-schedule").textContent = site.workSchedule;
+        $("hero-city").textContent = `Спецтехника · ${site.city}`;
+        $("footer-copy").textContent = template(site.texts.footerText);
+        $("admin-company").textContent = site.companyName;
+        const logoUrl = safeMediaUrl(site.logoUrl);
+        $("brand-mark").innerHTML = logoUrl
+          ? `<img src="${escapeHtml(logoUrl)}" alt="Логотип ${escapeHtml(site.companyName)}"><span id="brand-text" hidden>${escapeHtml(site.logoText)}</span>`
+          : `<span id="brand-text">${escapeHtml(site.logoText || site.companyName.slice(0, 3))}</span>`;
+        $$('[data-phone]').forEach((link) => link.href = phoneLink(site.phone));
+        $$('[data-phone-text]').forEach((node) => node.textContent = site.phone);
+        $$('[data-telegram]').forEach((link) => link.href = telegramLink(site.telegram));
+        $$('[data-telegram-text]').forEach((node) => node.textContent = `@${site.telegram.replace(/^@/, "")}`);
+      }
+
+      function renderHero() {
+        const site = state.site;
+        const free = site.machines.filter((machine) => machine.status === "свободна");
+        const featured = free[0] || site.machines[0];
+        const minimum = site.machines.length ? Math.min(...site.machines.map((machine) => Number(machine.minHours))) : 0;
+        $("availability-value").textContent = `${free.length} ${pluralFree(free.length)}`;
+        $("hero-machine-count").textContent = site.machines.length;
+        $("hero-min-shift").textContent = `от ${minimum} ч`;
+        $("hero-zone-count").textContent = site.zones.length;
+        $("hero-title").textContent = site.heroTitle;
+        $("hero-accent").textContent = site.heroAccent;
+        $("hero-lead").textContent = site.heroLead;
+        $("hero-photo").src = safeMediaUrl(site.heroPhoto || featured?.photo) || fallbackImage;
+        $("hero-photo").alt = featured?.name || site.companyName;
+      }
+
+      function renderTexts() {
+        const texts = state.site.texts;
+        $("catalog-kicker").textContent = texts.catalogKicker;
+        $("catalog-title").textContent = texts.catalogTitle;
+        $("catalog-description").textContent = texts.catalogDescription;
+        $("process-title").textContent = texts.processTitle;
+        $("order-kicker").textContent = texts.orderKicker;
+        $("order-title").textContent = texts.orderTitle;
+        $("order-subtitle").textContent = texts.orderSubtitle;
+        $("benefits").innerHTML = texts.benefits.map((benefit) => `<div class="benefit"><span class="benefit-icon">${icon(benefit.icon || "check")}</span><div><strong>${escapeHtml(benefit.title)}</strong><span>${escapeHtml(benefit.text)}</span></div></div>`).join("");
+        $("process-grid").innerHTML = texts.process.map((item, index) => `<div class="process-item"><span class="process-number">${String(index + 1).padStart(2, "0")}</span><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.text)}</p></div>`).join("");
+      }
+
+      function renderCatalog() {
+        if (!state.site.machines.length) {
+          $("machine-grid").innerHTML = '<div class="empty-catalog">В парке пока нет техники. Владелец может добавить её в рабочем кабинете.</div>';
+          return;
+        }
+        $("machine-grid").innerHTML = state.site.machines.map((machine) => {
+          const free = machine.status === "свободна";
+          const selected = machine.id === state.selectedId;
+          return `<article class="machine-card ${free ? "" : "busy"} ${selected ? "selected" : ""}">
+            <div class="machine-photo-wrap"><img class="machine-photo" src="${escapeHtml(safeMediaUrl(machine.photo) || fallbackImage)}" alt="${escapeHtml(machine.name)}" loading="lazy"></div>
+            <div class="machine-content"><div class="machine-title-row"><h3 class="machine-name">${escapeHtml(machine.name)}</h3><span class="status ${free ? "free" : "busy"}">${free ? "Свободна" : "Занята"}</span></div>
+              <p class="machine-purpose">${escapeHtml(machine.purpose)}</p><div class="machine-rate">${money.format(machine.rate)} ₽ <small>/ час</small></div>
+              <div class="machine-min">мин. смена — ${machine.minHours} ч${free ? "" : `<br>свободна с ${escapeHtml(formatDate(machine.nextFreeDate) || "уточнения")}`}</div>
+              <button class="button button-primary machine-select" type="button" data-machine="${escapeHtml(machine.id)}" ${free ? "" : "disabled"}>${selected ? "Техника выбрана ✓" : free ? "Выбрать" : "Сейчас занята"}</button>
+            </div></article>`;
+        }).join("");
+      }
+
+      function renderMachineChoices() {
+        const free = state.site.machines.filter((machine) => machine.status === "свободна");
+        $("order-machine").innerHTML = free.map((machine) => `<option value="${escapeHtml(machine.id)}" ${machine.id === state.selectedId ? "selected" : ""}>${escapeHtml(machine.name)} · ${money.format(machine.rate)} ₽/ч</option>`).join("");
+      }
+
+      function renderZones() {
+        const current = $("zone-select").value;
+        $("zone-select").innerHTML = state.site.zones.map((zone) => `<option value="${escapeHtml(zone.id)}" ${zone.id === current ? "selected" : ""}>${escapeHtml(zone.name)} — ${money.format(zone.price)} ₽</option>`).join("");
+      }
+
+      function updateSelectedUI() {
+        const machine = selectedMachine();
+        $("summary-machine").textContent = machine ? machine.name : "Не выбрана";
+        if (machine) {
+          $("hours").min = machine.minHours;
+          if (!$("hours").value || Number($("hours").value) < machine.minHours) $("hours").value = machine.minHours;
+          $("hours-hint").textContent = `Минимальная смена — ${machine.minHours} ч`;
+          $("shift-hours").textContent = `${machine.minHours} ${hoursWord(machine.minHours)}`;
+        } else {
+          $("shift-hours").textContent = "—";
+          $("hours-hint").textContent = "Сначала выберите технику";
+        }
+        updateSummary();
+      }
+
+      function calculate() {
+        const machine = selectedMachine(), zone = selectedZone(), hours = Number($("hours").value);
+        if (!machine || !zone || !Number.isFinite(hours) || hours < machine.minHours) return null;
+        const work = machine.rate * hours, base = work + zone.price;
+        const upper = Math.ceil(base * (1 + Number(state.site.rangeExtraPercent || 0) / 100) / 100) * 100;
+        return { machine, zone, hours, work, base, upper };
+      }
+
+      function updateSummary() {
+        const result = calculate();
+        $("summary-hours").textContent = result ? `${result.hours} ${hoursWord(result.hours)}` : "—";
+        $("summary-work").textContent = result ? `${money.format(result.work)} ₽` : "—";
+        $("summary-delivery").textContent = result ? `${result.zone.name} · ${money.format(result.zone.price)} ₽` : "—";
+        $("price-range").textContent = result ? `от ${money.format(result.base)} до ${money.format(result.upper)} ₽` : "Укажите корректные часы";
+        if (!state.requestDirty) $("request-text").value = requestText();
+      }
+
+      function applySite() {
+        if (selectedMachine()?.status === "занята") state.selectedId = null;
+        renderHeader();
+        renderHero();
+        renderTexts();
+        renderCatalog();
+        renderMachineChoices();
+        renderZones();
+        updateSelectedUI();
+      }
+
+      function selectMachine(id) {
+        const machine = state.site.machines.find((item) => item.id === id);
+        if (!machine || machine.status !== "свободна") return;
+        state.selectedId = id;
+        state.requestDirty = false;
+        $("hours").value = machine.minHours;
+        renderCatalog();
+        renderMachineChoices();
+        updateSelectedUI();
+        openOrder();
+      }
+
+      function openOrder(pushHistory = true) {
+        if (!selectedMachine() || selectedMachine().status !== "свободна") {
+          const firstFree = state.site.machines.find((machine) => machine.status === "свободна");
+          if (!firstFree) {
+            showToast("Сейчас нет свободной техники");
+            return;
+          }
+          state.selectedId = firstFree.id;
+          $("hours").value = firstFree.minHours;
+        }
+        if (!document.body.classList.contains("order-mode")) {
+          state.returnScroll = window.scrollY;
+          state.orderFromMain = pushHistory;
+        }
+        state.requestDirty = false;
+        renderCatalog();
+        renderMachineChoices();
+        updateSelectedUI();
+        document.body.classList.add("order-mode");
+        $("order-page").hidden = false;
+        if (pushHistory && location.hash !== "#order") history.pushState({ order: true }, "", "#order");
+        if (!pushHistory && location.hash !== "#order") history.replaceState({ order: true }, "", "#order");
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      }
+
+      function closeOrder(restoreScroll = true) {
+        document.body.classList.remove("order-mode");
+        $("order-page").hidden = true;
+        if (restoreScroll) requestAnimationFrame(() => window.scrollTo({ top: state.returnScroll, behavior: "instant" }));
+      }
+
+      function returnToCatalog() {
+        if (state.orderFromMain && history.state?.order) {
+          history.back();
+          return;
+        }
+        history.replaceState({ order: false }, "", `${location.pathname}${location.search}#catalog`);
+        state.orderFromMain = false;
+        closeOrder();
+      }
+
+      function clearPhotoUrls() {
+        state.photoUrls.forEach((url) => URL.revokeObjectURL(url));
+        state.photoUrls = [];
+      }
+
+      function renderPhotos() {
+        clearPhotoUrls();
+        state.photoUrls = state.files.map((file) => URL.createObjectURL(file));
+        $("photo-previews").innerHTML = state.files.map((file, index) => `<img class="photo-preview" src="${state.photoUrls[index]}" alt="Фото объекта ${index + 1}">`).join("") + (state.files.length ? '<button class="clear-photos" id="clear-photos" type="button">Удалить все</button>' : "");
+      }
+
+      function requestText() {
+        const result = calculate(), machine = selectedMachine(), zone = selectedZone();
+        if (!machine || !zone) return "Сначала выберите свободную технику.";
+        const hours = Number($("hours").value) || machine.minHours;
+        return [
+          "Здравствуйте! Хочу заказать спецтехнику.", "",
+          `Компания: ${state.site.companyName}`,
+          `Техника: ${machine.name}`,
+          `Адрес: ${$("address").value.trim() || "—"}`,
+          `Дата: ${formatDate($("date").value) || "—"}`,
+          `Время: ${$("time").value || "—"}`,
+          `Продолжительность: ${hours} ${hoursWord(hours)}`,
+          `Зона доставки: ${zone.name}`,
+          `Доставка: ${money.format(zone.price)} ₽`,
+          `Предварительно: ${result ? `от ${money.format(result.base)} до ${money.format(result.upper)} ₽` : "требует уточнения"}`,
+          `Комментарий: ${$("comment").value.trim() || "Нет"}`,
+          `Фотографии: ${state.files.length ? `выбрано ${state.files.length}, прикреплю в этом чате` : "нет"}`
+        ].join("\n");
+      }
+
+      function openRequest() {
+        if (!state.requestDirty) $("request-text").value = requestText();
+        $("request-dialog").showModal();
+        document.body.classList.add("dialog-open");
+      }
+
+      function closeRequest() {
+        $("request-dialog").close();
+        document.body.classList.remove("dialog-open");
+      }
+
+      async function copyRequest() {
+        const text = $("request-text").value.trim();
+        if (!text) return;
+        try { await navigator.clipboard.writeText(text); }
+        catch { $("request-text").focus(); $("request-text").select(); document.execCommand("copy"); }
+        showToast("Текст заявки скопирован");
+      }
+
+      function savedConnection() {
+        try {
+          const saved = JSON.parse(localStorage.getItem("mosspec-supabase") || "null");
+          if (saved?.url && saved?.anonKey) return saved;
+        } catch {}
+        return PUBLIC_SUPABASE_URL && PUBLIC_SUPABASE_ANON_KEY ? { url: PUBLIC_SUPABASE_URL, anonKey: PUBLIC_SUPABASE_ANON_KEY } : null;
+      }
+
+      function updateConnection(status, message) {
+        state.connection = { status, message };
+        $$('[data-connection-status]').forEach((node) => {
+          node.className = `connection-status ${status === "online" ? "online" : "offline"}`;
+          node.textContent = message;
+        });
+      }
+
+      async function initCloud() {
+        const credentials = savedConnection();
+        if (!credentials || !window.supabase) {
+          updateConnection("offline", "Не подключено");
+          return false;
+        }
+        try {
+          updateConnection("connecting", "Подключаемся…");
+          if (state.channel) await state.channel.unsubscribe();
+          state.client = window.supabase.createClient(credentials.url, credentials.anonKey, { auth: { persistSession: true, autoRefreshToken: true } });
+          const { data, error } = await withTimeout(state.client.from("site_state").select("payload,updated_at").eq("id", true).maybeSingle());
+          if (error) throw error;
+          if (data?.payload) {
+            state.site = mergeDefaults(DEFAULT_SITE, data.payload);
+            applySite();
+          }
+          const { data: sessionData } = await state.client.auth.getSession();
+          state.user = sessionData.session?.user || null;
+          subscribeCloud();
+          updateConnection("online", "Подключено");
+          if ($("auth-dialog").open) renderAuth();
+          if (state.adminOpen) renderAdmin();
+          return true;
+        } catch (error) {
+          state.client = null;
+          state.user = null;
+          updateConnection("offline", "Не подключено");
+          if ($("auth-dialog").open) renderAuth();
+          if (state.adminOpen) renderAdmin();
+          console.warn("Supabase:", error.message);
+          return false;
+        }
+      }
+
+      function subscribeCloud() {
+        if (!state.client) return;
+        state.channel = state.client.channel("mosspec-site-state").on("postgres_changes", { event: "*", schema: "public", table: "site_state", filter: "id=eq.true" }, (event) => {
+          if (state.saving || !event.new?.payload) return;
+          if (state.adminOpen && state.dirty) {
+            state.pendingCloud = event.new.payload;
+            showToast("Появилась новая облачная версия. Сохраните или отмените свои правки.");
+            return;
+          }
+          state.site = mergeDefaults(DEFAULT_SITE, event.new.payload);
+          applySite();
+          if (state.adminOpen) {
+            state.draft = clone(state.site);
+            renderAdmin();
+          }
+        }).subscribe();
+        state.client.auth.onAuthStateChange((_event, session) => {
+          state.user = session?.user || null;
+          if (!state.user) {
+            state.role = null;
+            if (state.adminOpen) closeAdmin();
+          }
+        });
+      }
+
+      async function testAndSaveConnection(url, anonKey) {
+        url = String(url || "").trim().replace(/\/$/, "");
+        anonKey = String(anonKey || "").trim();
+        if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)) throw new Error("Введите Project URL в формате https://project.supabase.co");
+        if (anonKey.length < 40) throw new Error("Введите полный Anon Public Key");
+        if (!window.supabase) throw new Error("Supabase SDK не загрузился. Проверьте доступ к CDN.");
+        const client = window.supabase.createClient(url, anonKey);
+        const { error } = await withTimeout(client.from("site_state").select("id").eq("id", true).maybeSingle());
+        if (error) throw new Error(`Проверьте SQL-таблицу и ключ: ${error.message}`);
+        localStorage.setItem("mosspec-supabase", JSON.stringify({ url, anonKey }));
+        const connected = await initCloud();
+        if (!connected) throw new Error("Не удалось открыть облачные данные");
+        return true;
+      }
+
+      function openAuth(role) {
+        state.authRole = role;
+        if (state.user && ROLE_EMAILS[role] === state.user.email?.toLowerCase()) {
+          openAdmin(role);
+          return;
+        }
+        $("auth-title").textContent = role === "developer" ? "Для разработчика" : "Для владельца";
+        $("auth-subtitle").textContent = role === "developer" ? "Полный доступ к конструктору" : "Управление техникой и контактами";
+        renderAuth();
+        $("auth-dialog").showModal();
+        document.body.classList.add("dialog-open");
+      }
+
+      function renderAuth() {
+        const role = state.authRole;
+        const connected = state.connection.status === "online";
+        $("auth-body").innerHTML = `
+          <div class="field-label-row"><span data-connection-status class="connection-status ${connected ? "online" : "offline"}">${escapeHtml(state.connection.message)}</span></div>
+          ${role === "developer" ? `<section class="builder-section" style="margin-top:14px"><h3>Облачное подключение</h3><p class="builder-description">Ключи хранятся только в этом браузере. Anon Key безопасен при включённых правилах RLS.</p><div class="owner-field"><label for="auth-supabase-url">Project URL</label><input id="auth-supabase-url" type="url" value="${escapeHtml(savedConnection()?.url || "")}" placeholder="https://project.supabase.co"></div><div class="owner-field" style="margin-top:10px"><label for="auth-supabase-key">Anon Public Key</label><input id="auth-supabase-key" type="password" value="${escapeHtml(savedConnection()?.anonKey || "")}" placeholder="Вставьте публичный ключ"></div><button class="button button-secondary" id="auth-connect" type="button">Проверить и сохранить подключение</button></section>` : ""}
+          <form id="auth-form" style="margin-top:18px"><p class="auth-note">${connected ? "Введите пароль. Проверка выполняется через Supabase Auth, а не в коде страницы." : role === "developer" ? "Сначала подключите проект Supabase. После этого откроется вход." : "Облако ещё не подключено разработчиком. Откройте «Для разработчика» и настройте подключение."}</p><div class="owner-field"><label for="auth-password">Пароль ${role === "developer" ? "разработчика" : "владельца"}</label><input id="auth-password" type="password" autocomplete="current-password" required ${connected ? "" : "disabled"}></div><p class="auth-error" id="auth-error"></p><button class="button button-primary" type="submit" ${connected ? "" : "disabled"}>Войти</button></form>`;
+      }
+
+      async function signIn(event) {
+        event.preventDefault();
+        const role = state.authRole;
+        const password = $("auth-password").value;
+        $("auth-error").textContent = "";
+        try {
+          if (!state.client) throw new Error("Сначала подключите Supabase");
+          const { data, error } = await state.client.auth.signInWithPassword({ email: ROLE_EMAILS[role], password });
+          if (error) throw error;
+          state.user = data.user;
+          state.role = role;
+          $("auth-dialog").close();
+          document.body.classList.remove("dialog-open");
+          openAdmin(role);
+        } catch (error) {
+          $("auth-error").textContent = error.message === "Invalid login credentials" ? "Неверный пароль или пользователь ещё не создан в Supabase Auth" : error.message;
+        }
+      }
+
+      function closeAuth() {
+        $("auth-dialog").close();
+        document.body.classList.remove("dialog-open");
+      }
+
+      function openAdmin(role) {
+        if (!state.user || state.user.email?.toLowerCase() !== ROLE_EMAILS[role]) {
+          openAuth(role);
+          return;
+        }
+        state.role = role;
+        if (state.pendingCloud) {
+          state.site = mergeDefaults(DEFAULT_SITE, state.pendingCloud);
+          state.pendingCloud = null;
+          applySite();
+        }
+        state.draft = clone(state.site);
+        state.secrets = { ownerPassword: "", developerPassword: "" };
+        state.dirty = false;
+        state.adminOpen = true;
+        $("admin-role-label").textContent = role === "developer" ? "Для разработчика · полный доступ" : "Рабочий кабинет владельца";
+        renderAdmin();
+        if (!$("admin-dialog").open) $("admin-dialog").showModal();
+        document.body.classList.add("dialog-open");
+      }
+
+      function closeAdmin() {
+        state.adminOpen = false;
+        state.dirty = false;
+        if ($("admin-dialog").open) $("admin-dialog").close();
+        document.body.classList.remove("dialog-open");
+      }
+
+      function adminField(label, path, value, options = {}) {
+        const { type = "text", hint = "", full = false, min, step, placeholder = "" } = options;
+        const help = state.role === "developer" && hint ? `<small class="field-help">${escapeHtml(hint)}</small>` : "";
+        const attrs = `data-path="${escapeHtml(path)}" ${min !== undefined ? `min="${min}"` : ""} ${step !== undefined ? `step="${step}"` : ""} placeholder="${escapeHtml(placeholder)}"`;
+        return `<div class="owner-field ${full ? "full" : ""}"><label>${escapeHtml(label)}${type === "textarea" ? `<textarea ${attrs}>${escapeHtml(value)}</textarea>` : `<input type="${type}" value="${escapeHtml(value)}" ${attrs}>`}</label>${help}</div>`;
+      }
+
+      function imageField(label, path, value, hint) {
+        return `<div class="owner-field full"><label>${escapeHtml(label)}</label><img class="image-preview-wide" data-preview="${escapeHtml(path)}" src="${escapeHtml(safeMediaUrl(value) || fallbackImage)}" alt="Текущее изображение"><div class="image-input-row"><input type="url" data-path="${escapeHtml(path)}" value="${escapeHtml(value)}" placeholder="https://... или загрузите файл"><input type="file" data-image-path="${escapeHtml(path)}" accept="image/*"></div><small class="field-help">${escapeHtml(hint)}</small></div>`;
+      }
+
+      function builderSection(title, description, content) {
+        return `<section class="builder-section"><h3>${escapeHtml(title)}</h3><p class="builder-description">${escapeHtml(description)}</p>${content}</section>`;
+      }
+
+      function renderAdminStats() {
+        const free = state.draft.machines.filter((machine) => machine.status === "свободна").length;
+        return `<div class="owner-stats"><div class="owner-stat"><span class="owner-stat-icon">${icon("check")}</span><div><strong>${free}</strong><span>Свободны</span></div></div><div class="owner-stat"><span class="owner-stat-icon">${icon("clock")}</span><div><strong>${state.draft.machines.length - free}</strong><span>Заняты</span></div></div><div class="owner-stat"><span class="owner-stat-icon">${icon("machine")}</span><div><strong>${state.draft.machines.length}</strong><span>Всего в парке</span></div></div></div>`;
+      }
+
+      function renderContactFields() {
+        return `<div class="builder-grid">
+          ${adminField("Город / регион", "city", state.draft.city, { hint: "Отображается в шапке, на первом экране и в подвале. Подойдёт любой город или регион." })}
+          ${adminField("Адрес и зона работы", "workAddress", state.draft.workAddress, { hint: "Уточнение для клиента: район, город или адрес базы. Выводится в карточке преимущества." })}
+          ${adminField("Телефон", "phone", state.draft.phone, { hint: "Номер становится кликабельным в шапке и подвале сайта." })}
+          ${adminField("Telegram без @", "telegram", state.draft.telegram, { hint: "В этот аккаунт клиент отправит готовую заявку. Укажите username без @." })}
+        </div>`;
+      }
+
+      function renderBrandBlock() {
+        return builderSection("Блок 2 · Бренд, логотип и первый экран", "Всё, что клиент видит в шапке и на главном экране.", `<div class="builder-grid">
+          ${adminField("Название компании", "companyName", state.draft.companyName, { hint: "Заменяет «МосСпецАренда» в шапке, заголовке вкладки, заявке и подвале." })}
+          ${adminField("Короткий текст логотипа", "logoText", state.draft.logoText, { hint: "Показывается вместо логотипа, если картинка не загружена." })}
+          ${adminField("Подпись под названием", "texts.brandSubtitle", state.draft.texts.brandSubtitle, { hint: "Небольшой текст в шапке под названием компании." })}
+          ${adminField("Город / регион", "city", state.draft.city, { hint: "Город в шапке, на первом экране и в подвале." })}
+          ${adminField("Адрес работы", "workAddress", state.draft.workAddress, { hint: "Адрес или район, который увидят клиенты в преимуществах." })}
+          ${adminField("График работы", "workSchedule", state.draft.workSchedule, { hint: "Строка рядом с городом в верхней части сайта." })}
+          ${adminField("Главный заголовок H1", "heroTitle", state.draft.heroTitle, { hint: "Первая строка крупного заголовка на первом экране.", full: true })}
+          ${adminField("Оранжевая строка заголовка", "heroAccent", state.draft.heroAccent, { hint: "Вторая строка H1, выделенная оранжевым цветом.", full: true })}
+          ${adminField("Подзаголовок", "heroLead", state.draft.heroLead, { hint: "Пояснение под заголовком на первом экране.", type: "textarea", full: true })}
+          ${imageField("Логотип компании", "logoUrl", state.draft.logoUrl, "Загрузите изображение с устройства или вставьте URL. При сохранении файл сожмётся в WebP и попадёт в Storage.")}
+          ${imageField("Главная фотография первого экрана", "heroPhoto", state.draft.heroPhoto, "Большой снимок справа в hero-блоке. На телефоне он становится фоном всей карточки.")}
+        </div>`);
+      }
+
+      function renderTextsBlock() {
+        const texts = state.draft.texts;
+        const benefits = texts.benefits.map((benefit, index) => `<div class="benefit-editor"><strong>Преимущество ${index + 1}</strong><div class="builder-grid">
+          ${adminField("Заголовок", `texts.benefits.${index}.title`, benefit.title, { hint: "Крупный текст внутри карточки преимущества." })}
+          ${adminField("Пояснение", `texts.benefits.${index}.text`, benefit.text, { hint: "Мелкий текст под заголовком этой карточки." })}
+        </div></div>`).join("");
+        const process = texts.process.map((item, index) => `<div class="benefit-editor"><strong>Этап ${index + 1}</strong><div class="builder-grid">
+          ${adminField("Название этапа", `texts.process.${index}.title`, item.title, { hint: "Заголовок шага в блоке «Как это работает»." })}
+          ${adminField("Текст этапа", `texts.process.${index}.text`, item.text, { hint: "Пояснение действия клиента на этом шаге." })}
+        </div></div>`).join("");
+        return builderSection("Блок 3 · Все тексты и разделы сайта", "Заголовки и содержимое основных разделов без редактирования HTML.", `<div class="builder-grid">
+          ${adminField("Малый заголовок каталога", "texts.catalogKicker", texts.catalogKicker, { hint: "Текст над заголовком каталога техники." })}
+          ${adminField("Заголовок каталога", "texts.catalogTitle", texts.catalogTitle, { hint: "Основной заголовок над карточками техники." })}
+          ${adminField("Описание каталога", "texts.catalogDescription", texts.catalogDescription, { hint: "Пояснение справа от заголовка каталога.", type: "textarea", full: true })}
+          ${adminField("Заголовок этапов", "texts.processTitle", texts.processTitle, { hint: "Название блока с шагами заказа." })}
+          ${adminField("Малый заголовок заявки", "texts.orderKicker", texts.orderKicker, { hint: "Текст над формой оформления заказа." })}
+          ${adminField("Заголовок формы", "texts.orderTitle", texts.orderTitle, { hint: "Главный заголовок на экране оформления заказа.", full: true })}
+          ${adminField("Подзаголовок формы", "texts.orderSubtitle", texts.orderSubtitle, { hint: "Подсказка под заголовком формы.", type: "textarea", full: true })}
+          ${adminField("Текст в подвале", "texts.footerText", texts.footerText, { hint: "Можно использовать {company} и {city} для автоматической подстановки.", full: true })}
+        </div><hr class="builder-divider"><h3>Преимущества на главной</h3>${benefits}<hr class="builder-divider"><h3>Этапы работы</h3>${process}`);
+      }
+
+      function renderPasswordsBlock() {
+        return builderSection("Блок 4 · Контакты и управление паролями", "Контакты синхронизируются с владельцем. Пароли изменяются только через защищённую функцию Supabase.", `<div class="builder-grid">
+          ${adminField("Телефон", "phone", state.draft.phone, { hint: "Общий контакт для клиентов." })}
+          ${adminField("Telegram без @", "telegram", state.draft.telegram, { hint: "Аккаунт, которому приходят заявки." })}
+          ${adminField("График работы", "workSchedule", state.draft.workSchedule, { hint: "Например: Ежедневно 08:00–20:00." })}
+          <div></div>
+          <div class="owner-field"><label>Новый пароль владельца<input type="password" data-secret="ownerPassword" value="" autocomplete="new-password" placeholder="Оставьте пустым, чтобы не менять"></label><small class="field-help">Заменит пароль аккаунта владельца в Supabase Auth. Минимум 6 символов.</small></div>
+          <div class="owner-field"><label>Новый мастер-пароль разработчика<input type="password" data-secret="developerPassword" value="" autocomplete="new-password" placeholder="Оставьте пустым, чтобы не менять"></label><small class="field-help">После смены мастер-пароля потребуется новый вход разработчика.</small></div>
+        </div>`);
+      }
+
+      function renderConnectionBlock() {
+        const credentials = savedConnection() || {};
+        return builderSection("Блок 1 · Облачное подключение (Supabase)", "URL и публичный ключ хранятся в этом браузере. Общие данные сайта не содержат паролей и ключей.", `<div class="field-label-row"><span data-connection-status class="connection-status ${state.connection.status === "online" ? "online" : "offline"}">${escapeHtml(state.connection.message)}</span></div><div class="builder-grid" style="margin-top:14px">
+          <div class="owner-field full"><label for="dev-supabase-url">Project URL</label><input id="dev-supabase-url" type="url" value="${escapeHtml(credentials.url || "")}" placeholder="https://project.supabase.co"><small class="field-help">Адрес проекта из Supabase → Project Settings → API.</small></div>
+          <div class="owner-field full"><label for="dev-supabase-key">Anon Public Key</label><input id="dev-supabase-key" type="password" value="${escapeHtml(credentials.anonKey || "")}" placeholder="Публичный anon key"><small class="field-help">Это публичный ключ, а не service_role. Не вставляйте секретный ключ в страницу.</small></div>
+        </div><button class="button button-secondary" id="dev-connect" type="button">Проверить и сохранить подключение</button>`);
+      }
+
+      function renderZonesBlock() {
+        const rows = state.draft.zones.map((zone, index) => `<div class="zone-row" data-zone-row="${escapeHtml(zone.id)}">
+          ${adminField(`Зона ${index + 1} · название`, `zones.${zone.id}.name`, zone.name, { hint: "Название видно клиенту при выборе доставки." })}
+          ${adminField("Доплата, ₽", `zones.${zone.id}.price`, zone.price, { type: "number", min: 0, step: 100, hint: "Фиксированная сумма, которая добавляется к аренде." })}
+          <button class="small-action danger-action" type="button" data-delete-zone="${escapeHtml(zone.id)}">Удалить</button>
+        </div>`).join("");
+        return builderSection("Блок 5 · Калькулятор и зоны подачи", "Предварительная цена = ставка × часы + доставка. Верхняя граница увеличивается на процент ниже.", `<div>${rows}</div><button class="small-action" type="button" id="add-zone">+ Добавить зону</button><hr class="builder-divider"><div class="builder-grid">${adminField("Надбавка к верхней границе, %", "rangeExtraPercent", state.draft.rangeExtraPercent, { type: "number", min: 0, step: 1, hint: "Например, 15 означает диапазон от базовой суммы до суммы +15%." })}</div>`);
+      }
+
+      function renderMachineCard(machine) {
+        const base = `machines.${machine.id}`;
+        return `<article class="owner-machine" data-owner-machine="${escapeHtml(machine.id)}">
+          <button class="machine-delete" type="button" data-delete-machine="${escapeHtml(machine.id)}" aria-label="Удалить ${escapeHtml(machine.name)}">${icon("trash")}</button>
+          <div class="owner-machine-head"><img class="owner-machine-photo" data-preview="${base}.photo" src="${escapeHtml(safeMediaUrl(machine.photo) || fallbackImage)}" alt="${escapeHtml(machine.name)}"><div><span class="owner-machine-type">ТЕХНИКА</span><h4>${escapeHtml(machine.name)}</h4><p class="owner-machine-purpose">${escapeHtml(machine.purpose)}</p></div></div>
+          <div class="builder-grid" style="margin-top:15px">
+            ${adminField("Название машины", `${base}.name`, machine.name, { hint: "Название на карточке техники и в тексте заявки." })}
+            ${adminField("Описание работ", `${base}.purpose`, machine.purpose, { hint: "Простое объяснение, для каких задач подходит машина." })}
+            ${adminField("Цена за час, ₽", `${base}.rate`, machine.rate, { type: "number", min: 50, step: 50, hint: "Используется в карточке и формуле расчёта." })}
+            ${adminField("Минимальная смена, ч", `${base}.minHours`, machine.minHours, { type: "number", min: 1, step: 1, hint: "Клиент не сможет заказать меньше часов." })}
+            <div class="owner-field full"><label>Фото или ссылка на фото</label><input type="url" data-path="${base}.photo" value="${escapeHtml(machine.photo)}" placeholder="https://..."><input type="file" data-image-path="${base}.photo" accept="image/*"><small class="field-help">Телефон и ПК поддерживаются. Изображение автоматически сожмётся и загрузится в Storage.</small></div>
+            <div class="owner-status full"><span class="field-label">Статус техники</span><input type="hidden" data-path="${base}.status" value="${escapeHtml(machine.status)}"><div class="owner-status-buttons"><button class="owner-status-button ${machine.status === "свободна" ? "active" : ""}" type="button" data-machine-status="${escapeHtml(machine.id)}" data-status-value="свободна">Свободна</button><button class="owner-status-button ${machine.status === "занята" ? "active" : ""}" type="button" data-machine-status="${escapeHtml(machine.id)}" data-status-value="занята">Занята</button></div><small class="field-help">Занятую машину клиент не сможет выбрать.</small></div>
+            ${adminField("Ближайшая свободная дата", `${base}.nextFreeDate`, machine.nextFreeDate, { type: "date", hint: "Показывается на занятой машине. Для свободной можно оставить пустым." })}
+          </div>
+        </article>`;
+      }
+
+      function renderFleetBlock() {
+        return `<section class="builder-section"><div class="owner-section-title"><h3>${state.role === "developer" ? "Блок 6 · Автопарк" : "Настройки техники"}</h3><span>Общий список для владельца и разработчика</span></div><p class="builder-description">Фото, название, описание, ставка, минимум часов и доступность синхронизируются в обе стороны.</p><div class="owner-grid" id="owner-machines">${state.draft.machines.map(renderMachineCard).join("")}</div><button class="button button-secondary" id="add-machine" type="button" style="margin-top:15px">+ Добавить технику</button></section>`;
+      }
+
+      function renderAdmin() {
+        if (!state.draft) return;
+        const role = state.role;
+        let html = `<div class="owner-heading"><div><p class="section-kicker">${role === "developer" ? "Визуальный конструктор" : "Управление парком"}</p><h2 id="admin-title">${role === "developer" ? "Для разработчика" : "Рабочий кабинет"}</h2><p>${role === "developer" ? "Все настройки сайта в одном месте. Подсказки находятся под каждым полем." : "Обновляйте город, контакты, стоимость и доступность техники."}</p></div></div>`;
+        html += `<div class="owner-notice">${icon("info")}<div>Оранжевая кнопка «Применить изменения» сохранит данные в облако. На других устройствах они обновятся автоматически.</div></div>`;
+        html += renderAdminStats();
+        if (role === "developer") {
+          html += renderConnectionBlock();
+          html += renderBrandBlock();
+          html += renderTextsBlock();
+          html += renderPasswordsBlock();
+          html += renderZonesBlock();
+        } else {
+          html += builderSection("Город и контакты", "Эти данные увидят клиенты на сайте и в заявках.", renderContactFields());
+        }
+        html += renderFleetBlock();
+        $("admin-body").innerHTML = html;
+        $("admin-apply").disabled = state.saving || state.connection.status !== "online";
+        $("save-status").textContent = state.dirty ? "Есть несохранённые изменения" : state.connection.message;
+      }
+
+      function markDirty() {
+        state.dirty = true;
+        $("save-status").textContent = "Есть несохранённые изменения";
+      }
+
+      function findDraftItem(path) {
+        const parts = path.split(".");
+        if (parts[0] === "machines") return state.draft.machines.find((item) => item.id === parts[1]);
+        if (parts[0] === "zones") return state.draft.zones.find((item) => item.id === parts[1]);
+        return null;
+      }
+
+      function compressImage(file, maxSize = 1600) {
+        return new Promise((resolve, reject) => {
+          if (!file.type.startsWith("image/")) return reject(new Error("Выберите изображение"));
+          if (file.size > 15 * 1024 * 1024) return reject(new Error("Файл больше 15 МБ"));
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error("Не удалось прочитать изображение"));
+          reader.onload = () => {
+            const image = new Image();
+            image.onerror = () => reject(new Error("Не удалось открыть изображение"));
+            image.onload = () => {
+              const scale = Math.min(1, maxSize / Math.max(image.naturalWidth, image.naturalHeight));
+              const canvas = document.createElement("canvas");
+              canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+              canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+              const context = canvas.getContext("2d");
+              context.drawImage(image, 0, 0, canvas.width, canvas.height);
+              let result = canvas.toDataURL("image/webp", .82);
+              if (!result.startsWith("data:image/webp")) result = canvas.toDataURL("image/jpeg", .84);
+              resolve(result);
+            };
+            image.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function uploadDataUrl(dataUrl, folder) {
+        const blob = await (await fetch(dataUrl)).blob();
+        const extension = blob.type === "image/jpeg" ? "jpg" : "webp";
+        const id = globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+        const path = `${folder}/${Date.now()}-${id}.${extension}`;
+        const { error } = await state.client.storage.from("site-assets").upload(path, blob, { contentType: blob.type, upsert: false });
+        if (error) throw new Error(`Загрузка фото: ${error.message}`);
+        const { data } = state.client.storage.from("site-assets").getPublicUrl(path);
+        return data.publicUrl;
+      }
+
+      async function uploadAssets(payload) {
+        const assets = [
+          { key: "logoUrl", folder: "brand" },
+          { key: "heroPhoto", folder: "hero" }
+        ];
+        for (const asset of assets) {
+          if (String(payload[asset.key]).startsWith("data:image/")) payload[asset.key] = await uploadDataUrl(payload[asset.key], asset.folder);
+        }
+        for (const machine of payload.machines) {
+          if (String(machine.photo).startsWith("data:image/")) machine.photo = await uploadDataUrl(machine.photo, `machines/${machine.id}`);
+        }
+      }
+
+      function validateDraft(payload) {
+        if (!payload.companyName.trim()) return "Укажите название компании";
+        if (!payload.city.trim()) return "Укажите город или регион";
+        if (!payload.phone.trim()) return "Укажите телефон";
+        if (!/^[A-Za-z0-9_]+$/.test(payload.telegram)) return "Telegram должен содержать только латинские буквы, цифры и подчёркивание";
+        if (!payload.zones.length) return "Добавьте хотя бы одну зону доставки";
+        for (const zone of payload.zones) {
+          if (!zone.name.trim() || !Number.isFinite(Number(zone.price)) || Number(zone.price) < 0) return "Проверьте названия и цены зон доставки";
+        }
+        for (const machine of payload.machines) {
+          if (!machine.name.trim()) return "У каждой машины должно быть название";
+          if (!Number.isFinite(Number(machine.rate)) || Number(machine.rate) < 50) return `Проверьте ставку: ${machine.name}`;
+          if (!Number.isInteger(Number(machine.minHours)) || Number(machine.minHours) < 1) return `Проверьте минимальную смену: ${machine.name}`;
+        }
+        for (const [key, value] of Object.entries(state.secrets)) {
+          if (value && value.length < 6) return "Новый пароль должен содержать минимум 6 символов";
+        }
+        return "";
+      }
+
+      async function saveAdmin() {
+        if (!state.client || !state.user || state.connection.status !== "online") {
+          showToast("Сначала подключите облако и войдите в кабинет");
+          return;
+        }
+        const payload = clone(state.draft);
+        const validationError = validateDraft(payload);
+        if (validationError) {
+          showToast(validationError);
+          return;
+        }
+        state.saving = true;
+        $("admin-apply").disabled = true;
+        $("save-status").textContent = "Сохраняем в облако…";
+        try {
+          await uploadAssets(payload);
+          const { error } = await state.client.from("site_state").upsert({ id: true, payload, updated_at: new Date().toISOString(), updated_by: state.user.id }, { onConflict: "id" });
+          if (error) throw error;
+          state.site = mergeDefaults(DEFAULT_SITE, payload);
+          state.draft = clone(state.site);
+          state.dirty = false;
+          applySite();
+          renderAdmin();
+          showToast("Изменения сохранены и синхронизированы");
+          if (state.role === "developer") {
+            const changedDeveloperPassword = Boolean(state.secrets.developerPassword);
+            for (const [secretKey, targetRole] of [["ownerPassword", "owner"], ["developerPassword", "developer"]]) {
+              const password = state.secrets[secretKey];
+              if (!password) continue;
+              const { error } = await state.client.rpc("developer_set_password", { target_email: ROLE_EMAILS[targetRole], new_password: password });
+              if (error) throw new Error(`Данные сохранены, но пароль не изменён: ${error.message}`);
+            }
+            state.secrets = { ownerPassword: "", developerPassword: "" };
+            if (changedDeveloperPassword) {
+              await state.client.auth.signOut();
+              closeAdmin();
+              openAuth("developer");
+            }
+          }
+        } catch (error) {
+          showToast(error.message || "Не удалось сохранить изменения");
+          $("save-status").textContent = "Ошибка сохранения";
+        } finally {
+          state.saving = false;
+          if (state.adminOpen) renderAdmin();
+        }
+      }
+
+      document.addEventListener("error", (event) => {
+        if (event.target instanceof HTMLImageElement && event.target.src !== fallbackImage) event.target.src = fallbackImage;
+      }, true);
+
+      $("machine-grid").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-machine]");
+        if (button) selectMachine(button.dataset.machine);
+      });
+      $("header-calc").addEventListener("click", () => openOrder());
+      $("order-back").addEventListener("click", returnToCatalog);
+      $("order-machine").addEventListener("change", (event) => {
+        state.selectedId = event.target.value;
+        state.requestDirty = false;
+        const machine = selectedMachine();
+        if (machine) $("hours").value = machine.minHours;
+        renderCatalog();
+        updateSelectedUI();
+      });
+      window.addEventListener("popstate", () => {
+        if (location.hash === "#order") openOrder(false);
+        else if (document.body.classList.contains("order-mode")) {
+          state.orderFromMain = false;
+          closeOrder();
+        }
+      });
+      $("order-form").addEventListener("input", updateSummary);
+      $("order-form").addEventListener("change", (event) => {
+        const machine = selectedMachine();
+        if (event.target.id === "hours" && machine && Number(event.target.value) < machine.minHours) {
+          event.target.value = machine.minHours;
+          showToast(`Минимальная смена — ${machine.minHours} ч`);
+        }
+        updateSummary();
+      });
+      $("photos").addEventListener("change", (event) => {
+        state.files = Array.from(event.target.files || []).filter((file) => file.type.startsWith("image/"));
+        renderPhotos();
+        updateSummary();
+      });
+      $("photo-previews").addEventListener("click", (event) => {
+        if (event.target.id === "clear-photos") {
+          state.files = [];
+          $("photos").value = "";
+          renderPhotos();
+          updateSummary();
+        }
+      });
+      $("order-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const result = calculate();
+        if (!result || !event.currentTarget.checkValidity()) {
+          event.currentTarget.reportValidity();
+          if (!result) showToast("Проверьте количество часов и параметры заказа");
+          return;
+        }
+        openRequest();
+      });
+      $("request-text").addEventListener("input", () => state.requestDirty = true);
+      $("request-reset").addEventListener("click", () => {
+        state.requestDirty = false;
+        $("request-text").value = requestText();
+      });
+      $("request-close").addEventListener("click", closeRequest);
+      $("request-dialog").addEventListener("cancel", () => document.body.classList.remove("dialog-open"));
+      $("request-dialog").addEventListener("click", (event) => {
+        if (event.target === $("request-dialog")) closeRequest();
+      });
+      $("copy-request").addEventListener("click", copyRequest);
+      $("send-telegram").addEventListener("click", () => {
+        const username = state.site.telegram.replace(/^@/, "").trim();
+        const text = $("request-text").value.trim();
+        if (!/^[A-Za-z0-9_]+$/.test(username)) {
+          showToast("Проверьте Telegram владельца в настройках");
+          return;
+        }
+        if (!text) {
+          showToast("Введите текст заявки");
+          $("request-text").focus();
+          return;
+        }
+        $("telegram-link").href = `${telegramLink(username)}?text=${encodeURIComponent(text)}`;
+        $("telegram-link").click();
+        showToast("Заявка подготовлена. Прикрепите фотографии в Telegram.");
+      });
+
+      $("owner-open").addEventListener("click", () => openAuth("owner"));
+      $("developer-open").addEventListener("click", () => openAuth("developer"));
+      $("auth-close").addEventListener("click", closeAuth);
+      $("auth-dialog").addEventListener("cancel", () => document.body.classList.remove("dialog-open"));
+      $("auth-dialog").addEventListener("click", (event) => {
+        if (event.target === $("auth-dialog")) closeAuth();
+      });
+      $("auth-body").addEventListener("submit", (event) => {
+        if (event.target.id === "auth-form") signIn(event);
+      });
+      $("auth-body").addEventListener("click", async (event) => {
+        if (event.target.id !== "auth-connect") return;
+        const button = event.target;
+        button.disabled = true;
+        try {
+          await testAndSaveConnection($("auth-supabase-url").value, $("auth-supabase-key").value);
+          renderAuth();
+          showToast("Подключение сохранено. Теперь войдите в кабинет.");
+        } catch (error) {
+          $("auth-error").textContent = error.message;
+          showToast(error.message);
+        } finally {
+          button.disabled = false;
+        }
+      });
+
+      $("admin-close").addEventListener("click", closeAdmin);
+      $("admin-site").addEventListener("click", closeAdmin);
+      $("admin-logout").addEventListener("click", async () => {
+        if (state.client) await state.client.auth.signOut();
+        state.user = null;
+        state.role = null;
+        closeAdmin();
+      });
+      $("admin-dialog").addEventListener("cancel", () => {
+        state.adminOpen = false;
+        state.dirty = false;
+        document.body.classList.remove("dialog-open");
+      });
+      $("admin-dialog").addEventListener("click", (event) => {
+        if (event.target === $("admin-dialog")) closeAdmin();
+      });
+      $("admin-reset").addEventListener("click", () => {
+        state.draft = clone(state.site);
+        state.secrets = { ownerPassword: "", developerPassword: "" };
+        state.dirty = false;
+        renderAdmin();
+        showToast("Несохранённые изменения отменены");
+      });
+      $("admin-apply").addEventListener("click", saveAdmin);
+
+      $("admin-body").addEventListener("input", (event) => {
+        const target = event.target;
+        if (target.dataset.path) {
+          const value = target.type === "number" ? Number(target.value) : target.value;
+          setPath(state.draft, target.dataset.path, value);
+          markDirty();
+          if (target.dataset.path === "companyName") $("admin-company").textContent = target.value;
+          if (target.type === "url") {
+            const preview = document.querySelector(`[data-preview="${target.dataset.path}"]`);
+            if (preview) preview.src = safeMediaUrl(target.value) || fallbackImage;
+          }
+        }
+        if (target.dataset.secret) {
+          state.secrets[target.dataset.secret] = target.value;
+          markDirty();
+        }
+      });
+
+      $("admin-body").addEventListener("change", async (event) => {
+        const input = event.target;
+        if (!input.dataset.imagePath || !input.files?.[0]) return;
+        try {
+          $("save-status").textContent = "Сжимаем изображение…";
+          const dataUrl = await compressImage(input.files[0], input.dataset.imagePath === "logoUrl" ? 800 : 1600);
+          setPath(state.draft, input.dataset.imagePath, dataUrl);
+          const urlInput = document.querySelector(`[data-path="${input.dataset.imagePath}"]`);
+          if (urlInput) urlInput.value = dataUrl;
+          const preview = document.querySelector(`[data-preview="${input.dataset.imagePath}"]`);
+          if (preview) preview.src = dataUrl;
+          markDirty();
+          showToast("Фото сжато. Нажмите «Применить изменения» для загрузки в облако.");
+        } catch (error) {
+          showToast(error.message);
+        }
+      });
+
+      $("admin-body").addEventListener("click", async (event) => {
+        const target = event.target.closest("button");
+        if (!target) return;
+        if (target.dataset.machineStatus) {
+          const machine = state.draft.machines.find((item) => item.id === target.dataset.machineStatus);
+          if (!machine) return;
+          machine.status = target.dataset.statusValue;
+          if (machine.status === "свободна") machine.nextFreeDate = "";
+          else if (!machine.nextFreeDate) {
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            machine.nextFreeDate = localDate(tomorrow);
+          }
+          markDirty();
+          renderAdmin();
+          return;
+        }
+        if (target.dataset.deleteMachine) {
+          state.draft.machines = state.draft.machines.filter((machine) => machine.id !== target.dataset.deleteMachine);
+          markDirty();
+          renderAdmin();
+          showToast("Карточка будет удалена после применения изменений");
+          return;
+        }
+        if (target.id === "add-machine") {
+          state.draft.machines.push({ id: `machine-${Date.now()}`, name: "Новая техника", purpose: "Опишите работы простыми словами", photo: "", rate: 1000, minHours: 4, status: "свободна", nextFreeDate: "" });
+          markDirty();
+          renderAdmin();
+          return;
+        }
+        if (target.dataset.deleteZone) {
+          if (state.draft.zones.length === 1) {
+            showToast("Должна остаться хотя бы одна зона доставки");
+            return;
+          }
+          state.draft.zones = state.draft.zones.filter((zone) => zone.id !== target.dataset.deleteZone);
+          markDirty();
+          renderAdmin();
+          return;
+        }
+        if (target.id === "add-zone") {
+          state.draft.zones.push({ id: `zone-${Date.now()}`, name: "Новая зона", price: 0 });
+          markDirty();
+          renderAdmin();
+          return;
+        }
+        if (target.id === "dev-connect") {
+          target.disabled = true;
+          try {
+            await testAndSaveConnection($("dev-supabase-url").value, $("dev-supabase-key").value);
+            renderAdmin();
+            showToast("Подключение проверено и сохранено");
+          } catch (error) {
+            showToast(error.message);
+          } finally {
+            target.disabled = false;
+          }
+        }
+      });
+
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      $("date").min = localDate();
+      $("date").value = localDate();
+      applySite();
+      initCloud();
+    })();
+  </script>
+</body>
+</html>
