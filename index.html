@@ -852,8 +852,8 @@
           state.createdSite = { id, url };
           renderAdmin();
           loadSiteList();
-          const popup = window.open(url, "_blank");
-          showToast(popup ? (data ? "Сайт уже существует — открываем его" : "Чистый шаблон создан и открыт") : "Шаблон создан. Откройте его кнопкой «Открыть сайт».");
+          window.open(url, "_blank", "noopener");
+          showToast(data ? "Сайт уже существует — ссылка готова" : "Чистый шаблон создан и открыт в новой вкладке");
         } catch (error) {
           const policyError = error?.code === "42501" || /row-level security/i.test(error?.message || "");
           showToast(policyError ? "Supabase запретил запись. Выполните SQL-политики INSERT, UPDATE и DELETE из инструкции." : `Не удалось создать сайт: ${error.message}`);
@@ -891,7 +891,10 @@
           }
           localStorage.removeItem(`site_cache_${oldId}`);
           localStorage.setItem(`site_cache_${newId}`, JSON.stringify(payload));
-          location.href = makeSiteUrl(newId, state.createdSite?.url || defaultBaseUrl());
+          state.createdSite = { id: newId, url: makeSiteUrl(newId, state.createdSite?.url || defaultBaseUrl()) };
+          renderAdmin();
+          loadSiteList();
+          showToast(`Сайт переименован. Новый URL: ${state.createdSite.url}`);
         } catch (error) {
           showToast(`Не удалось переименовать: ${error.message}`);
         }
@@ -1240,7 +1243,7 @@
         const target = event.target.closest("button");
         if (!target) return;
         if (target.dataset.openSite) {
-          location.href = makeSiteUrl(target.dataset.openSite);
+          window.open(makeSiteUrl(target.dataset.openSite), "_blank", "noopener");
           return;
         }
         if (target.id === "create-site") {
