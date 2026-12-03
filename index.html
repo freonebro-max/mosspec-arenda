@@ -588,7 +588,7 @@
         if (!role) return false;
         try {
           const saved = JSON.parse(localStorage.getItem(REMEMBERED_ACCESS_KEY) || "null");
-          return saved?.role === role && (!saved?.siteId || saved.siteId === SITE_ID) && saved?.fingerprint === deviceFingerprint();
+          return saved?.role === role && saved?.fingerprint === deviceFingerprint();
         } catch {
           return false;
         }
@@ -810,7 +810,7 @@
       }
 
       function renderNewSiteBlock() {
-        const result = state.createdSite ? `<div class="builder-grid" style="margin-top:15px"><div class="owner-field full"><label>Готовая ссылка</label><input type="text" value="${escapeHtml(state.createdSite.url)}" readonly></div><div class="full" style="display:flex;flex-wrap:wrap;gap:9px"><button class="button button-primary" id="copy-site-link" type="button">Скопировать ссылку</button></div></div>` : "";
+        const result = state.createdSite ? `<div class="builder-grid" style="margin-top:15px"><div class="owner-field full"><label>Готовая ссылка</label><input type="text" value="${escapeHtml(state.createdSite.url)}" readonly></div><div class="full" style="display:flex;flex-wrap:wrap;gap:9px"><a class="button button-primary" id="open-created-site" href="${escapeHtml(state.createdSite.url)}" target="_blank" rel="noopener">Открыть сайт</a><button class="button button-secondary" id="copy-site-link" type="button">Скопировать ссылку</button></div></div>` : "";
         return builderSection("Создать новый сайт", "Для каждого клиента создаётся независимая запись и своя папка с фотографиями. Шаблон всегда берётся из исходных данных, без правок других клиентов.", `<div class="builder-grid"><div class="owner-field full"><label for="new-site-base">Базовый адрес сайта</label><input id="new-site-base" type="url" value="${escapeHtml(defaultBaseUrl())}"><small class="field-help">Адрес GitHub Pages или текущего хостинга, включая путь к проекту.</small></div><div class="owner-field full"><label for="new-site-id">Имя / ID нового сайта на латинице</label><input id="new-site-id" type="text" placeholder="stk-sever" pattern="[a-z0-9-]+"><small class="field-help">Используйте строчные латинские буквы, цифры и дефис. Например: stk-sever.</small></div></div><button class="button button-primary" id="create-site" type="button" style="margin-top:14px">Создать и открыть чистый шаблон</button>${result}<hr class="builder-divider"><div class="field-label-row"><strong>Созданные сайты</strong><span class="text-muted" style="font-size:10px">Текущий ID: ${escapeHtml(SITE_ID)}</span></div><div id="site-list" style="display:grid;gap:8px;margin-top:12px"><span class="text-muted" style="font-size:11px">Загружаем список…</span></div>`);
       }
 
@@ -836,28 +836,27 @@
           showToast("ID должен содержать латинские буквы, цифры или дефисы");
           return;
         }
-        if (!state.client || !state.user) {
+        if (!state.client || !state.user?.id) {
           showToast("Для создания сайта нужно войти разработчиком");
           return;
         }
-        const url = makeSiteUrl(id, $("new-site-base").value);
-        const popup = window.open("about:blank", "_blank");
         try {
-          const { data, error } = await state.client.from("site_state").select("id").eq("id", id).maybeSingle();
+          const url = makeSiteUrl(id, $("new-site-base").value);
+          const { data, error } = await withTimeout(state.client.from("site_state").select("id").eq("id", id).maybeSingle());
           if (error) throw error;
           if (!data) {
-            const { error: insertError } = await state.client.from("site_state").insert({ id, payload: clone(DEFAULT_SITE), updated_at: new Date().toISOString(), updated_by: state.user.id });
+            const { error: insertError } = await withTimeout(state.client.from("site_state").insert({ id, payload: clone(DEFAULT_SITE), updated_at: new Date().toISOString(), updated_by: state.user.id }));
             if (insertError) throw insertError;
           }
           localStorage.setItem(`site_cache_${id}`, JSON.stringify(DEFAULT_SITE));
           state.createdSite = { id, url };
           renderAdmin();
           loadSiteList();
-          if (popup) popup.location.href = url;
-          showToast(data ? "Сайт уже существует — открываем его" : "Чистый шаблон создан и открыт");
+          const popup = window.open(url, "_blank");
+          showToast(popup ? (data ? "Сайт уже существует — открываем его" : "Чистый шаблон создан и открыт") : "Шаблон создан. Откройте его кнопкой «Открыть сайт».");
         } catch (error) {
-          if (popup) popup.close();
-          showToast(`Не удалось создать сайт: ${error.message}`);
+          const policyError = error?.code === "42501" || /row-level security/i.test(error?.message || "");
+          showToast(policyError ? "Supabase запретил запись. Выполните SQL-политики INSERT, UPDATE и DELETE из инструкции." : `Не удалось создать сайт: ${error.message}`);
         }
       }
 
